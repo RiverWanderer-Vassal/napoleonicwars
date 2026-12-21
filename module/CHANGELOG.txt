@@ -1,2 +1,3 @@
 v0.1.0
-- First build from the template.
+- The table: map with Control Chart and Headquarters Displays, all counters in a Force Pool, 110 cards in the Draw
+  Pile, hands for each Power, minors' hands on their Displays, charts, and the 1805 set-up for five players.

@@ -48,7 +48,7 @@ public class Welcome extends AbstractConfigurable implements GameComponent {
       @Override public String serviceModule() { return service; }
       @Override public String awaiting() {
         final String me = VASSAL.build.module.PlayerRoster.getMySide();
-        return me == null || me.isEmpty() || VASSAL.build.module.PlayerRoster.isSoloSide(me) ? "Blue" : me;
+        return me == null || me.isEmpty() || VASSAL.build.module.PlayerRoster.isSoloSide(me) ? "France" : me;
       }
     });
     // The pending-moves badge (core-rules, "Pending-moves badge"): a preference, asked once for all the player's modules;

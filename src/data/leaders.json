@@ -1,0 +1,297 @@
+{
+ "source": "Leader counters (2.2, 7.2) as pictured in the community module",
+ "leaders": [
+  {
+   "name": "Napoleon",
+   "nation": "France",
+   "battle": 4,
+   "command": 8,
+   "image": "frnapp.PNG"
+  },
+  {
+   "name": "Davout",
+   "nation": "France",
+   "battle": 3,
+   "command": 6,
+   "image": "frdavout.PNG"
+  },
+  {
+   "name": "Soult",
+   "nation": "France",
+   "battle": 3,
+   "command": 6,
+   "image": "frsoult.PNG"
+  },
+  {
+   "name": "Lannes",
+   "nation": "France",
+   "battle": 2,
+   "command": 6,
+   "image": "frlannes.PNG"
+  },
+  {
+   "name": "Massena",
+   "nation": "France",
+   "battle": 2,
+   "command": 6,
+   "image": "frmassena.PNG"
+  },
+  {
+   "name": "Eugene",
+   "nation": "France",
+   "battle": 1,
+   "command": 4,
+   "image": "freugene.PNG"
+  },
+  {
+   "name": "Marmont",
+   "nation": "France",
+   "battle": 1,
+   "command": 4,
+   "image": "frmarmont.PNG"
+  },
+  {
+   "name": "Murat",
+   "nation": "France",
+   "battle": 1,
+   "command": 4,
+   "image": "frmurat.PNG"
+  },
+  {
+   "name": "Ney",
+   "nation": "France",
+   "battle": 1,
+   "command": 4,
+   "image": "frney.PNG"
+  },
+  {
+   "name": "Victor",
+   "nation": "France",
+   "battle": 1,
+   "command": 4,
+   "image": "frvictor.PNG"
+  },
+  {
+   "name": "Poniatowski",
+   "nation": "France",
+   "battle": 1,
+   "command": 4,
+   "image": "frpont.PNG",
+   "only": "event"
+  },
+  {
+   "name": "Wellington",
+   "nation": "Britain",
+   "battle": 4,
+   "command": 6,
+   "image": "bwellgn.PNG",
+   "only": "1807"
+  },
+  {
+   "name": "Moore",
+   "nation": "Britain",
+   "battle": 2,
+   "command": 4,
+   "image": "brmoore.PNG"
+  },
+  {
+   "name": "Beresford",
+   "nation": "Britain",
+   "battle": 1,
+   "command": 4,
+   "image": "brberesford.PNG"
+  },
+  {
+   "name": "Hill",
+   "nation": "Britain",
+   "battle": 1,
+   "command": 4,
+   "image": "brhill.PNG"
+  },
+  {
+   "name": "Charles",
+   "nation": "Austria",
+   "battle": 2,
+   "command": 6,
+   "image": "acharles.PNG"
+  },
+  {
+   "name": "Schwarzenberg",
+   "nation": "Austria",
+   "battle": 2,
+   "command": 6,
+   "image": "aschwarz.PNG",
+   "only": "1807"
+  },
+  {
+   "name": "Colloredo",
+   "nation": "Austria",
+   "battle": 1,
+   "command": 4,
+   "image": "acolloredo.PNG"
+  },
+  {
+   "name": "Ferdinand",
+   "nation": "Austria",
+   "battle": 1,
+   "command": 4,
+   "image": "aferdinand.PNG"
+  },
+  {
+   "name": "John",
+   "nation": "Austria",
+   "battle": 1,
+   "command": 4,
+   "image": "ajohn.PNG"
+  },
+  {
+   "name": "Kutuzov",
+   "nation": "Russia",
+   "battle": 3,
+   "command": 6,
+   "image": "rkutusov.PNG"
+  },
+  {
+   "name": "Bagration",
+   "nation": "Russia",
+   "battle": 2,
+   "command": 6,
+   "image": "rbagrtn.PNG"
+  },
+  {
+   "name": "Barclay",
+   "nation": "Russia",
+   "battle": 1,
+   "command": 4,
+   "image": "rbarclay.PNG"
+  },
+  {
+   "name": "Bennigsen",
+   "nation": "Russia",
+   "battle": 1,
+   "command": 4,
+   "image": "rbengsn.PNG"
+  },
+  {
+   "name": "Konstantin",
+   "nation": "Russia",
+   "battle": 1,
+   "command": 4,
+   "image": "rkonstn.PNG"
+  },
+  {
+   "name": "Tormasov",
+   "nation": "Russia",
+   "battle": 1,
+   "command": 4,
+   "image": "rtormsv.PNG"
+  },
+  {
+   "name": "Wittgenstein",
+   "nation": "Russia",
+   "battle": 1,
+   "command": 4,
+   "image": "rwittgstn.PNG"
+  },
+  {
+   "name": "Blucher",
+   "nation": "Prussia",
+   "battle": 2,
+   "command": 6,
+   "image": "prblucher.PNG",
+   "only": "1807"
+  },
+  {
+   "name": "Brunswick",
+   "nation": "Prussia",
+   "battle": 1,
+   "command": 4,
+   "image": "prbrunswick.PNG"
+  },
+  {
+   "name": "Bulow",
+   "nation": "Prussia",
+   "battle": 1,
+   "command": 4,
+   "image": "prbulow.PNG"
+  },
+  {
+   "name": "Kleist",
+   "nation": "Prussia",
+   "battle": 1,
+   "command": 4,
+   "image": "prkleist.PNG"
+  },
+  {
+   "name": "Yorck",
+   "nation": "Prussia",
+   "battle": 1,
+   "command": 4,
+   "image": "pryorck.PNG"
+  },
+  {
+   "name": "Blake",
+   "nation": "Spain",
+   "battle": 1,
+   "command": 4,
+   "image": "spblake.PNG"
+  },
+  {
+   "name": "Castanos",
+   "nation": "Spain",
+   "battle": 1,
+   "command": 4,
+   "image": "spcastanos.PNG"
+  },
+  {
+   "name": "Bernadotte",
+   "nation": "Sweden",
+   "battle": 2,
+   "command": 4,
+   "image": "swbernadotte.PNG",
+   "only": "event"
+  },
+  {
+   "name": "Gustavus",
+   "nation": "Sweden",
+   "battle": 1,
+   "command": 4,
+   "image": "swgustavus.PNG"
+  },
+  {
+   "name": "Stedingk",
+   "nation": "Sweden",
+   "battle": 1,
+   "command": 4,
+   "image": "swstedingk.PNG"
+  },
+  {
+   "name": "Ali Pasha",
+   "nation": "Turkey",
+   "battle": 1,
+   "command": 4,
+   "image": "otalipasha.PNG"
+  },
+  {
+   "name": "Mustafa",
+   "nation": "Turkey",
+   "battle": 1,
+   "command": 4,
+   "image": "otmustafa.PNG"
+  },
+  {
+   "name": "Yusuf",
+   "nation": "Turkey",
+   "battle": 1,
+   "command": 4,
+   "image": "otyusuf.PNG"
+  },
+  {
+   "name": "Frederick",
+   "nation": "Denmark",
+   "battle": 1,
+   "command": 4,
+   "image": "dkfred.PNG"
+  }
+ ]
+}

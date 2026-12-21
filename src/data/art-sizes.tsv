@@ -1,0 +1,404 @@
+# The publisher art the build expects (art-gmt napoleonic-wars/art), name and size in pixels: without the art
+# (GitHub builds) src/art.py draws a stand-in of the same size for each, so layout and tests still hold.
+AUHAND.gif	1010	834
+AuExchange.png	41	23
+BRHAND.gif	1010	834
+BrExchange.png	41	23
+BurntEarth.png	60	60
+CTRYI.gif	825	525
+DECK.gif	700	644
+DkExchange.png	41	23
+EarlySnowfall.png	60	60
+FPOOL.gif	960	600
+FRHAND.gif	1010	834
+FrExchange.png	41	23
+MOVE.gif	12	12
+Mud.png	60	60
+NAW-104 2008.png	200	280
+NAW-78 2008.png	200	280
+NaW-01-2008.png	200	280
+NaW-02-2008.png	200	280
+NaW-03-2008.png	200	280
+NaW-04-2008.png	200	280
+NaW-05-2008.png	200	280
+NaW-06-2008.png	200	280
+NaW-07-2008.png	200	280
+NaW-08-2008.png	200	280
+NaW-09-2008.png	200	280
+NaW-10-2008.png	200	280
+NaW-100 2008.png	200	280
+NaW-101 2008.png	200	280
+NaW-102 2008.png	200	280
+NaW-103 2008.png	200	280
+NaW-105 2008.png	200	280
+NaW-106 2008.png	200	280
+NaW-107-2008.png	200	280
+NaW-108 2008.png	200	280
+NaW-109-2008.png	200	280
+NaW-11-2008.png	200	280
+NaW-110 2008.png	200	280
+NaW-12-2008.png	200	280
+NaW-13-2008.png	200	280
+NaW-14-2008.png	200	280
+NaW-15 2008.png	200	280
+NaW-16 2008.png	200	280
+NaW-17 2008.png	200	280
+NaW-18 2008.png	200	280
+NaW-19 2008.png	200	280
+NaW-20 2008.png	200	280
+NaW-21 2008.png	200	280
+NaW-22 2008.png	200	280
+NaW-23 2008.png	200	280
+NaW-24 2008.png	200	280
+NaW-25 2008.png	200	280
+NaW-26 2008.png	200	280
+NaW-27 2008.png	200	280
+NaW-28 2008.png	200	280
+NaW-29 2008.png	200	280
+NaW-30 2008.png	200	280
+NaW-31 2008.png	200	280
+NaW-32 2008.png	200	280
+NaW-33 2008.png	200	280
+NaW-34 2008.png	200	280
+NaW-35 2008.png	200	280
+NaW-36 2008.png	200	280
+NaW-37 2008.png	200	280
+NaW-38 2008.png	200	280
+NaW-39 2008.png	200	280
+NaW-40 2008.png	200	280
+NaW-41 2008.png	200	280
+NaW-42 2008.png	200	280
+NaW-43 2008.png	200	280
+NaW-44 2008.png	200	280
+NaW-45 2008.png	200	280
+NaW-46 2008.png	200	280
+NaW-47 2008.png	200	280
+NaW-48 2008.png	200	280
+NaW-49 2008.png	200	280
+NaW-50 2008.png	200	280
+NaW-51 2008.png	200	280
+NaW-52 2008.png	200	280
+NaW-53 2008.png	200	280
+NaW-54 2008.png	200	280
+NaW-55 2008.png	200	280
+NaW-56 2008.png	200	280
+NaW-57 2008.png	200	280
+NaW-58 2008.png	200	280
+NaW-59 2008.png	200	280
+NaW-60 2008.png	200	280
+NaW-61 2008.png	200	280
+NaW-62 2008.png	200	280
+NaW-63 2008.png	200	280
+NaW-64 2008.png	200	280
+NaW-65 2008.png	200	280
+NaW-66 2008.png	200	280
+NaW-67 2008.png	200	280
+NaW-68 2008.png	200	280
+NaW-69 2008.png	200	280
+NaW-70 2008.png	200	280
+NaW-71 2008.png	200	280
+NaW-72 2008.png	200	280
+NaW-73 2008.png	200	280
+NaW-74 2008.png	200	280
+NaW-75 2008.png	200	280
+NaW-76 2008.png	200	280
+NaW-77 2008.png	200	280
+NaW-79 2008.png	200	280
+NaW-80 2008.png	200	280
+NaW-81 2008.png	200	280
+NaW-82 2008.png	200	280
+NaW-83 2008.png	200	280
+NaW-84 2008.png	200	280
+NaW-85 2008.png	200	280
+NaW-86 2008.png	200	280
+NaW-87 2008.png	200	280
+NaW-88 2008.png	200	280
+NaW-89 2008.png	200	280
+NaW-90 2008.png	200	280
+NaW-91 2008.png	200	280
+NaW-92 2008.png	200	280
+NaW-93 2008.png	200	280
+NaW-94 2008.png	200	280
+NaW-95 2008.png	200	280
+NaW-96 2008.png	200	280
+NaW-97 2008.png	200	280
+NaW-98 2008.png	200	280
+NaW-99 2008.png	200	280
+OtExchange.png	41	23
+PRHAND.gif	1010	834
+PrExchange.png	41	23
+RUHAND.gif	1010	834
+RuExchange.png	41	23
+RussianWinter.png	60	60
+SpExchange.png	41	23
+SwExchange.png	41	23
+TakeBoard.png	350	350
+acharles.PNG	60	60
+acolloredo.PNG	60	60
+aferdinand.PNG	60	60
+aflag.PNG	60	68
+aflagMinus.PNG	96	57
+aflagPlus.PNG	96	57
+ajohn.PNG	60	60
+aldrb.PNG	60	60
+aschwarz.PNG	60	60
+atwar.PNG	60	60
+au.PNG	25	25
+au1.PNG	60	60
+au1b.PNG	60	60
+au2.PNG	60	60
+au2b.PNG	60	60
+au4.PNG	60	60
+au4b.PNG	60	60
+auconsul.PNG	50	50
+auconsul1.PNG	50	50
+aukeys.PNG	50	50
+aukeys1.PNG	50	50
+aures+.PNG	50	50
+aures.PNG	50	50
+ausb.JPG	200	275
+blankKey.png	96	57
+board.png	4317	3521
+br.PNG	25	25
+br1.PNG	60	60
+br2.PNG	60	60
+br4.PNG	60	60
+brb.JPG	200	275
+brberesford.PNG	60	60
+brconsul.PNG	50	50
+brconsul1.PNG	50	50
+brflag.PNG	60	68
+brflagMinus.PNG	96	57
+brflagPlus.PNG	96	57
+brhill.PNG	60	60
+brkeys.PNG	50	50
+brkeys1.PNG	50	50
+brldrb.PNG	60	60
+brmoore.PNG	60	60
+brres+.PNG	50	50
+brres.PNG	50	50
+brsqn.PNG	120	60
+brsqnp.PNG	120	60
+btgrd.gif	750	937
+btled.png	20	20
+bwellgn.PNG	60	60
+c23i.jpg	25	20
+cback.JPG	200	275
+cbacki.png	18	25
+cchart.gif	669	900
+dkconsul.PNG	50	50
+dkconsul1.PNG	50	50
+dkcp1.PNG	40	40
+dkdraw.png	167	68
+dkflag.PNG	60	68
+dkfred.PNG	60	60
+dkkeys.PNG	50	50
+dkkeys1.PNG	50	50
+dkldrb.PNG	60	60
+dkres+.PNG	50	50
+dkres.PNG	50	50
+dksp1.PNG	60	60
+dksp1b.PNG	60	60
+dksp2.PNG	60	60
+dksp2b.PNG	60	60
+dksp4.PNG	60	60
+dksp4b.PNG	60	60
+dksqn.PNG	120	60
+dksqnp.PNG	120	60
+dnkb.JPG	200	275
+fflag-small.PNG	15	17
+fflaga.PNG	60	68
+fflagaMinus.PNG	96	57
+fflagaPlus.PNG	96	57
+fflagb.PNG	60	68
+fflagd.PNG	60	68
+fflagp.PNG	60	68
+fflagr.PNG	60	68
+fflags.PNG	60	68
+fflagsp.PNG	60	68
+fflagt.PNG	60	68
+fr.PNG	25	25
+fr1.PNG	60	60
+fr1b.PNG	60	60
+fr2.PNG	60	60
+fr2b.PNG	60	60
+fr4.PNG	60	60
+fr4b.PNG	60	60
+frb.JPG	200	275
+frconsul.PNG	50	50
+frconsul1.PNG	50	50
+frdavout.PNG	60	60
+freugene.PNG	60	60
+fri2.png	18	25
+frkey.PNG	50	50
+frkey1.PNG	50	50
+frlannes.PNG	60	60
+frldrb.PNG	60	60
+frmarmont.PNG	60	60
+frmassena.PNG	60	60
+frmurat.PNG	60	60
+frnapp.PNG	60	60
+frney.PNG	60	60
+frpont.PNG	60	60
+frres+.PNG	50	50
+frres.PNG	50	50
+frsoult.PNG	60	60
+frsqn.PNG	120	60
+frsqnp.PNG	120	60
+frvictor.PNG	60	60
+mad5.PNG	50	50
+mad6.PNG	50	50
+marm.PNG	60	60
+marmb.PNG	60	60
+matwarb.PNG	60	60
+mbalg.PNG	60	60
+mbalgb.PNG	60	60
+mbtlint.png	40	40
+mbtlintb.png	40	40
+mfd5.PNG	50	50
+mfd6.PNG	50	50
+mgstf.PNG	60	60
+mgstfb.PNG	60	60
+mimp.PNG	50	50
+mimpb.PNG	50	50
+mimpr.PNG	50	50
+mimprb.PNG	50	50
+mosall.PNG	60	60
+mosallb.PNG	60	60
+mpint.PNG	60	60
+mpintb.PNG	60	60
+mpwar.PNG	60	60
+mpwarb.PNG	60	60
+mrtw.PNG	60	60
+mrtwb.PNG	60	60
+msbrevb.PNG	60	60
+mturn.PNG	50	50
+mturnb.PNG	50	50
+nbld.PNG	40	40
+nvbld.PNG	60	60
+oflag.PNG	60	68
+ot1.PNG	60	60
+ot1b.PNG	60	60
+ot2.PNG	60	60
+ot2b.PNG	60	60
+ot4.PNG	60	60
+ot4b.PNG	60	60
+otalipasha.PNG	60	60
+otconsul.PNG	50	50
+otconsul1.PNG	50	50
+otcp1.PNG	40	40
+otdraw.png	167	68
+otkb.JPG	200	275
+otkeys.PNG	50	50
+otkeys1.PNG	50	50
+otldrb.PNG	60	60
+otmustafa.PNG	60	60
+otres+.PNG	50	50
+otres.PNG	50	50
+otsqn.PNG	120	60
+otsqnp.PNG	120	60
+otyusuf.PNG	60	60
+pr.PNG	25	25
+pr1.PNG	60	60
+pr1b.PNG	60	60
+pr2.PNG	60	60
+pr2b.PNG	60	60
+pr4.PNG	60	60
+pr4b.PNG	60	60
+prblucher.PNG	60	60
+prbrunswick.PNG	60	60
+prbulow.PNG	60	60
+prconsul.PNG	50	50
+prconsul1.PNG	50	50
+prcp1.PNG	40	40
+prdraw.png	167	68
+preempt.png	55	120
+preemptb.png	55	120
+prflag.PNG	60	68
+prflagMinus.PNG	93	57
+prflagPlus.PNG	93	57
+prkeys.PNG	50	50
+prkeys1.PNG	50	50
+prkleist.PNG	60	60
+prldrb.PNG	60	60
+prres+.PNG	50	50
+prres.PNG	50	50
+prub.JPG	200	275
+pryorck.PNG	60	60
+rbagrtn.PNG	60	60
+rbarclay.PNG	60	60
+rbengsn.PNG	60	60
+refit.PNG	60	60
+refitBlank.png	60	60
+resetPeaceMods.png	19	102
+rflag.PNG	60	68
+rflagMinus.PNG	93	57
+rflagPlus.PNG	93	57
+rkonstn.PNG	60	60
+rkutusov.PNG	60	60
+rldrb.PNG	60	60
+rsqn.PNG	120	60
+rsqnp.PNG	120	60
+rtormsv.PNG	60	60
+ru.PNG	25	25
+ru1b.PNG	60	60
+ru2.PNG	60	60
+ru2b.PNG	60	60
+ru4.PNG	60	60
+ru4b.PNG	60	60
+ruconsul.PNG	50	50
+ruconsul1.PNG	50	50
+rukeys.PNG	50	50
+rukeys1.PNG	50	50
+rures+.PNG	50	50
+rures.PNG	50	50
+rusb.JPG	200	275
+rwittgstn.PNG	60	60
+sbrev.PNG	60	60
+sop.gif	750	898
+sp1.PNG	60	60
+sp1b.PNG	60	60
+sp2.PNG	60	60
+sp2b.PNG	60	60
+sp4.PNG	60	60
+sp4b.PNG	60	60
+spblake.PNG	60	60
+spcastanos.PNG	60	60
+spconsul.PNG	50	50
+spconsul1.PNG	50	50
+spcp1.PNG	40	40
+spdraw.png	167	68
+spentButton.png	98	25
+spflag.PNG	60	68
+spkeys.PNG	50	50
+spkeys1.PNG	50	50
+spldrb.PNG	60	60
+spnb.JPG	200	275
+spres+.PNG	50	50
+spres.PNG	50	50
+spsqn.PNG	120	60
+spsqnp.PNG	120	60
+sw1.PNG	60	60
+sw1b.PNG	60	60
+sw2.PNG	60	60
+sw2b.PNG	60	60
+sw4.PNG	60	60
+sw4b.PNG	60	60
+swbernadotte.PNG	60	60
+swconsul.PNG	50	50
+swconsul1.PNG	50	50
+swcp1.PNG	40	40
+swdb.JPG	200	275
+swdraw.PNG	167	68
+swflag.PNG	60	68
+swgustavus.PNG	60	60
+swkeys.PNG	50	50
+swkeys1.PNG	50	50
+swldrb.PNG	60	60
+swres+.PNG	50	50
+swres.PNG	50	50
+swsqn.PNG	120	60
+swsqns.PNG	120	60
+swstedingk.PNG	60	60
+tnwrus1.PNG	60	60
+transparentCard.png	200	280

@@ -1,0 +1,443 @@
+{
+ "source": "Headquarters Displays (2.1, 4.1); Movement Track order (5.1)",
+ "order": [
+  "France",
+  "Britain",
+  "Austria",
+  "Russia",
+  "Prussia",
+  "Turkey",
+  "Spain",
+  "Sweden",
+  "Denmark"
+ ],
+ "powers": [
+  "France",
+  "Britain",
+  "Austria",
+  "Russia",
+  "Prussia"
+ ],
+ "minors": [
+  "Turkey",
+  "Spain",
+  "Sweden",
+  "Denmark"
+ ],
+ "nations": {
+  "France": {
+   "status": "Imperial",
+   "keys": 13,
+   "hand": 6,
+   "max": 8,
+   "min": 4,
+   "bonus": 2,
+   "reinf": 18,
+   "conquest": -2,
+   "limits": {
+    "leader": 11,
+    "art": 8,
+    "cav": 16,
+    "inf": 14,
+    "sq": 9
+   },
+   "reserves": 2,
+   "setup": {
+    "S. Atlantic Ocean": [
+     "sq",
+     "sq"
+    ],
+    "Romagna": [
+     "inf"
+    ],
+    "Milan": [
+     "art",
+     "Massena"
+    ],
+    "Marseilles": [
+     "inf",
+     "sqb"
+    ],
+    "Bordeaux": [
+     "cav",
+     "sq"
+    ],
+    "Brest": [
+     "cav",
+     "sq",
+     "sq"
+    ],
+    "Paris": [
+     "cav",
+     "Soult"
+    ],
+    "Rotterdam": [
+     "cav",
+     "sq"
+    ],
+    "Franche-Comte": [
+     "inf",
+     "cav",
+     "Lannes"
+    ],
+    "Zurich": [
+     "cav"
+    ],
+    "Baden": [
+     "cav"
+    ],
+    "Lorraine": [
+     "cav",
+     "Davout"
+    ],
+    "Ardennes": [
+     "cav"
+    ],
+    "Artois": [
+     "art",
+     "art",
+     "Napoleon"
+    ]
+   }
+  },
+  "Britain": {
+   "status": "Coalition",
+   "keys": 8,
+   "hand": 4,
+   "max": 4,
+   "min": 2,
+   "bonus": 1,
+   "reinf": 6,
+   "conquest": -1,
+   "limits": {
+    "leader": 4,
+    "art": 2,
+    "cav": 4,
+    "inf": 12,
+    "sq": 11
+   },
+   "reserves": 2,
+   "setup": {
+    "North Sea": [
+     "sq"
+    ],
+    "The Channel": [
+     "sq"
+    ],
+    "Western Mediterranean": [
+     "sq"
+    ],
+    "Sussex": [
+     "inf",
+     "sqb"
+    ],
+    "Mid Atlantic Ocean": [
+     "sq",
+     "sq"
+    ],
+    "Bay of Biscay": [
+     "sq",
+     "sq",
+     "sq"
+    ],
+    "London": [
+     "cav",
+     "Moore"
+    ],
+    "Kent": [
+     "inf"
+    ],
+    "Naples": [
+     "inf"
+    ],
+    "Lisbon": [
+     "inf"
+    ],
+    "Gibraltar": [
+     "inf"
+    ]
+   }
+  },
+  "Austria": {
+   "status": "Coalition",
+   "keys": 9,
+   "hand": 4,
+   "max": 4,
+   "min": 2,
+   "bonus": 1,
+   "reinf": 8,
+   "conquest": -1,
+   "limits": {
+    "leader": 5,
+    "art": 4,
+    "cav": 8,
+    "inf": 14,
+    "sq": 0
+   },
+   "reserves": 1,
+   "setup": {
+    "Vienna": [
+     "inf"
+    ],
+    "Budapest": [
+     "inf"
+    ],
+    "Koloszvar": [
+     "inf"
+    ],
+    "Prague": [
+     "inf"
+    ],
+    "Venice": [
+     "inf",
+     "art",
+     "Charles"
+    ],
+    "Tyrol": [
+     "cav",
+     "John"
+    ],
+    "Linz": [
+     "inf",
+     "cav",
+     "Ferdinand"
+    ]
+   }
+  },
+  "Russia": {
+   "status": "Coalition",
+   "keys": 7,
+   "hand": 3,
+   "max": 4,
+   "min": 2,
+   "bonus": 1,
+   "reinf": 8,
+   "conquest": -1,
+   "limits": {
+    "leader": 8,
+    "art": 4,
+    "cav": 8,
+    "inf": 14,
+    "sq": 4
+   },
+   "reserves": 1,
+   "setup": {
+    "Corfu": [
+     "inf"
+    ],
+    "Kiev": [
+     "cav"
+    ],
+    "Sevastopol": [
+     "inf",
+     "sq"
+    ],
+    "St. Petersburg": [
+     "inf",
+     "sq",
+     "sq"
+    ],
+    "Moscow": [
+     "inf",
+     "Bennigsen"
+    ],
+    "Grodno": [
+     "cav",
+     "Kutuzov"
+    ],
+    "Borisov": [
+     "inf",
+     "cav",
+     "Bagration"
+    ],
+    "Vilna": [
+     "inf",
+     "cav",
+     "Konstantin"
+    ]
+   }
+  },
+  "Prussia": {
+   "status": "Unaligned",
+   "keys": 6,
+   "hand": 3,
+   "max": 4,
+   "min": 2,
+   "bonus": 1,
+   "reinf": 8,
+   "conquest": -1,
+   "limits": {
+    "leader": 5,
+    "art": 4,
+    "cav": 4,
+    "inf": 10,
+    "sq": 0
+   },
+   "reserves": 1,
+   "setup": {
+    "Berlin": [
+     "cav"
+    ],
+    "Breslau": [
+     "cav"
+    ],
+    "Thorn": [
+     "inf"
+    ],
+    "Posen": [
+     "inf"
+    ],
+    "Pomerania": [
+     "inf"
+    ],
+    "Konigsberg": [
+     "inf"
+    ],
+    "Anhalt": [
+     "inf",
+     "cav",
+     "Brunswick"
+    ]
+   }
+  },
+  "Turkey": {
+   "status": "Unaligned",
+   "keys": 5,
+   "hand": 2,
+   "max": 3,
+   "min": 1,
+   "bonus": 0,
+   "reinf": 4,
+   "conquest": -2,
+   "limits": {
+    "leader": 3,
+    "art": 3,
+    "cav": 4,
+    "inf": 8,
+    "sq": 2
+   },
+   "reserves": 1,
+   "setup": {
+    "Sofia": [
+     "cav",
+     "Ali Pasha"
+    ],
+    "Constantinople": [
+     "cav",
+     "Yusuf"
+    ],
+    "Belgrade": [
+     "inf"
+    ],
+    "Black Sea": [
+     "sq"
+    ],
+    "Wallachia": [
+     "inf"
+    ],
+    "Bucharest": [
+     "inf"
+    ],
+    "Dobruja": [
+     "inf"
+    ]
+   }
+  },
+  "Spain": {
+   "status": "French Pact",
+   "keys": 5,
+   "hand": 2,
+   "max": 3,
+   "min": 1,
+   "bonus": 0,
+   "reinf": 4,
+   "conquest": -2,
+   "limits": {
+    "leader": 2,
+    "art": 1,
+    "cav": 3,
+    "inf": 7,
+    "sq": 4
+   },
+   "reserves": 1,
+   "setup": {
+    "Madrid": [
+     "cav",
+     "Castanos"
+    ],
+    "Valencia": [
+     "cav"
+    ],
+    "Badajoz": [
+     "cav"
+    ],
+    "Granada": [
+     "inf"
+    ],
+    "Galicia": [
+     "inf",
+     "sq",
+     "sq"
+    ],
+    "S. Atlantic Ocean": [
+     "sq"
+    ]
+   }
+  },
+  "Sweden": {
+   "status": "British Partner",
+   "keys": 3,
+   "hand": 1,
+   "max": 3,
+   "min": 1,
+   "bonus": 0,
+   "reinf": 2,
+   "conquest": 2,
+   "limits": {
+    "leader": 3,
+    "art": 1,
+    "cav": 3,
+    "inf": 4,
+    "sq": 1
+   },
+   "reserves": 1,
+   "setup": {
+    "Stockholm": [
+     "cav",
+     "sq",
+     "Gustavus"
+    ],
+    "Stralsund": [
+     "inf"
+    ]
+   }
+  },
+  "Denmark": {
+   "status": "French Partner",
+   "keys": 2,
+   "hand": 1,
+   "max": 3,
+   "min": 1,
+   "bonus": 0,
+   "reinf": 2,
+   "conquest": 3,
+   "limits": {
+    "leader": 1,
+    "art": 1,
+    "cav": 1,
+    "inf": 4,
+    "sq": 2
+   },
+   "reserves": 1,
+   "setup": {
+    "Copenhagen": [
+     "cav",
+     "sq"
+    ],
+    "Christiania": [
+     "inf"
+    ]
+   }
+  }
+ }
+}
