@@ -18,7 +18,36 @@ public class Check extends VassalTest {
     return n;
   }
 
+  /** Runs the custom code's Setup.run(scenario, players) on the EDT and sends it, as the Set-up window does. */
+  static void setUp(GameModule gm, String scenario, int players) {
+    try {
+      final Class<?> c = gm.getDataArchive().loadClass("napoleonicwars.Setup");
+      final java.lang.reflect.Method m = c.getDeclaredMethod("run", String.class, int.class);
+      m.setAccessible(true);
+      javax.swing.SwingUtilities.invokeAndWait(() -> {
+        try { gm.sendAndLog((VASSAL.command.Command) m.invoke(null, scenario, players)); }
+        catch (Exception e) { throw new RuntimeException(e); }
+      });
+      for (int i = 0; i < 5; i++) { javax.swing.SwingUtilities.invokeAndWait(() -> { }); Thread.sleep(50); }
+    }
+    catch (Exception e) { throw new RuntimeException(e); }
+  }
+
   static void run(GameModule gm) {
+    final boolean custom = gm.getComponentsOf(VASSAL.build.AbstractConfigurable.class).stream()
+      .anyMatch(c -> c.getClass().getName().endsWith(".Welcome"));
+    expect("custom code loaded from the module", custom, !"false".equals(System.getProperty("expect.custom")));
+    if (!custom) return;   // every counter waits in the Force Pool until the Set-up window places them
+    expect("a new game starts with no leader on the map (all wait in the Force Pool)", count("Napoleon"), 0);
+    // by hand: TEST_PROPS="-Dcheck.scenario=1812 -Dcheck.players=2" ./build.sh sets up another scenario on the
+    // empty table and checks that every piece it names is found (Playbook 3)
+    final String other = System.getProperty("check.scenario");
+    if (other != null) {
+      setUp(gm, other, Integer.getInteger("check.players", 2));
+      System.out.println("ok   " + other + " set up: Napoleon in " + loc(find("Napoleon")));
+      return;
+    }
+    setUp(gm, "1805", 5);
     // the 1805 set-up (4.1, 4.2): leaders, Squadrons, Consuls and markers where the HQ Displays and Control Chart say
     expect("Napoleon starts in", loc(find("Napoleon")), "Artois");
     expect("Kutuzov starts in", loc(find("Kutuzov")), "Grodno");
@@ -42,9 +71,5 @@ public class Check extends VassalTest {
     logged("flip", key(nap, KeyEvent.VK_F), "flips Napoleon to Napoleon (as a Unit)");
     key(nap, KeyEvent.VK_F);
     expect("flipped back", nap.getName(), "Napoleon");
-
-    final boolean custom = gm.getComponentsOf(VASSAL.build.AbstractConfigurable.class).stream()
-      .anyMatch(c -> c.getClass().getName().endsWith(".Welcome"));
-    expect("custom code loaded from the module", custom, !"false".equals(System.getProperty("expect.custom")));
   }
 }

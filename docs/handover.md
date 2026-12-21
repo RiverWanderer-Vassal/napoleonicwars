@@ -1,7 +1,7 @@
 # The Napoleonic Wars: handover
 
 Status on 2026-12-21:
-- **Version:** v0.1.0 (`module.json`): the table (plan milestone v0.1). Latest .vmod: `dist/` after `./build.sh`;
+- **Version:** v0.2.0 (`module.json`): the table plus the three scenarios' set-ups and the shared standards. Latest .vmod: `dist/` after `./build.sh`;
   delivered copy: iCloud "Claude Vassal Development/The Napoleonic Wars/TheNapoleonicWars.vmod" with its stub.
 - **Source art:** private art-gmt `napoleonic-wars/art` (community module TNW2E 1.1.1 pictures unchanged, the rules
   PDFs, `cards-text.json`), fetched by `./build.sh`; the community module itself in `napoleonic-wars/sources`.
@@ -30,24 +30,40 @@ Status on 2026-12-21:
   "Movement Track: France", "Regroup Box: Spain"), the Unaligned column by row, the Army Group holding boxes,
   Offboard Fleets, Active/Inactive Events and the HQ Displays (free placement), then one zone over the printed map
   whose places are the duchies and sea zones by name.
-- Set-up (4.1, 4.2): five players (each Power's Resource on 1, the Prussian Consul on its HQ Display). Fewer players:
-  help says what to move; v0.2's Setup will ask.
+- Set-up (Setup.java, src/data/scenarios.json): every counter starts in the Force Pool; a new game opens the Set-up
+  window (scenario, players). build.py turns scenarios.json into scenarios/<key>.txt lines (L log, V property,
+  P place a piece, D deal, A Active Event) and data/places.txt; Setup.run plays them as one Command (undoable).
+  1805: 4.1-4.4 (Prussian Consul and Resources by player count). 1812/1813: Playbook 3 pages 16-17. Keys above 20
+  (France 24 in 1812) sit on Key 20 with a log line: open question for Mark. Minors' consuls are off the track in
+  1812/1813 (Diplomatic Track out of play); only +1 CP markers go in the Camps.
 - Force Pool window: every counter not in play by nation and kind (units, leaders, squadrons, Flags, markers).
 - Decks: the Draw Pile on the map's Draw Pile box (110 cards, shuffled); each minor's hand (and Prussia's) face down on
   its Proxy Deck box; Cards window: Discard Pile, Removed From Game. Each Power's hand is its own window (side-only;
-  combined sides "Coalition (two players)" and "Russia and Austria", 4.31).
+  combined sides from 4.31 and Playbook 3: module.json sides, COMBINED in build.py and Setup.seats agree; the 1813
+  three-player Austria goes with Britain, as Playbook 3 1813 rule 1 says it joins "under the British player's command").
 - Pieces: Ctrl+F flips (squadron in Port, leader to Unit, Flag to French side, Consul/Keys +1), Ctrl+D removes; both
   logged. Markers window: game markers. Charts: Battleground, Control Chart, Sequence of Play. Help: guide and the GMT
   rules links (help/rules.html).
 - data/map.txt and data/cards.txt in the .vmod: the map and card data for the rules code (v0.2 on).
 
+## Standards (as Here I Stand)
+- Undo/Redo: Steps.java (vbase.undo), recording drags (TnwMover replaces PieceMover on every map), rolls (Dice) and
+  the set-up. Not yet recorded: Ctrl+F/Ctrl+D on pieces (comes with the rules engine's actions).
+- Fair Play dice: Dice.java (toolbar "Roll dice"). Discord status: TnwDiscord.java, asset "napoleonicwars" (Mark to
+  upload a picture). Turn-based play: awaiting side is the mover until the turn engine. Hidden hands (vbase.hands,
+  HisHands in HIS) not yet: with the card play of v0.2+. Original-language option: nothing to translate (English
+  rules only).
+
 ## Reports
-- Report service id `TheNapoleonicWars` (module.json): not yet registered with tools/register-reports.py.
+- Report service id `TheNapoleonicWars`: registered 2026-12-21 (fairplay-service PR 65, needs Mark's deploy;
+  vassal-module-issues PR 141).
 
 ## Tests
-- `Check`: 1805 places of leaders, Consuls and markers, squadron counts, a duchy-to-duchy move logged by name, a
+- `Check`: runs Setup.run("1805", 5) then checks 1805 places of leaders, Consuls and markers, squadron counts, a duchy-to-duchy move logged by name, a
   logged flip; the build checks the map data (connections, ports, key counts) and the card count.
 
 ## Open items
-- v0.2 (docs/plan.md): turn engine, Setup by number of players, dealing, undo, guide.
-- Register the report id; Discord picture.
+- Next (docs/plan.md): turn engine, mulligans, guide, hidden hands.
+- Discord picture; fairplay-service deploy (Mark).
+- By hand: `TEST_PROPS="-Dcheck.scenario=1812 -Dcheck.players=3" ./build.sh` sets up another scenario (all three
+  scenarios for every player count passed on 2026-12-21).
