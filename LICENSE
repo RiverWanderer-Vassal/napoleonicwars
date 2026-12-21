@@ -1,0 +1,29 @@
+The Napoleonic Wars Vassal module: licences
+====================================
+
+Vassal module produced under GMT Games' Fan Creation Policy (gmtgames.com/t-licensing.aspx).
+All original game content for The Napoleonic Wars is copyright and TM GMT Games, LLC, and may be used only under that policy.
+An unofficial community project; not an official GMT Games release.
+
+This repository holds code only (no GMT art, rule books or card text). Its code is under two licences.
+
+1. Shared Vassal code: GNU Lesser General Public License 2.1 (LICENSE-LGPL-2.1.txt)
+   Every file listed in core-files.txt. These come from the shared module core
+   (RiverWanderer-Vassal/vassal-module-core) and the shared Vassal base (RiverWanderer-Vassal/vassal-base),
+   which include java/src/vmcore/ and java/src/vbase/. They are used by every module and stay LGPL 2.1.
+
+2. This game's own code and data: Fan Module Source Licence 1.0 (LICENSE-FAN-MODULE.md)
+   Every other file, unless its header says otherwise: the game's code (java/src/napoleonicwars/), the build and
+   data (src/ except the core files), the game's tests, help/, module/, docs/ and the game's tools.
+   Source-available, not open source: use only to play The Napoleonic Wars in Vassal or CyberBoard, within GMT Games'
+   Fan Creation Policy, free of charge; no ports to other platforms and no commercial use. Game source files
+   carry the header "SPDX-License-Identifier: LicenseRef-Fan-Module-1.0".
+
+Reusing this module
+-------------------
+Thinking of reusing material from this module? GMT Games' content in it (the art, map, counters and cards, the
+game's names, and any card or rules text) is copyright and TM GMT Games, LLC. You may reuse it only under GMT
+Games' Fan Creation Policy, https://www.gmtgames.com/t-licensing.aspx; for anything that policy does not allow, ask
+GMT Games (licensing@gmtgames.com). This module's code is under the licences set out in LICENSE.
+
+Neither licence grants any right in GMT Games' content.

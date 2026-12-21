@@ -1,0 +1,9 @@
+out/
+dist/
+*.class
+__pycache__/
+*.pyc
+.DS_Store
+# art you may not commit (publisher scans): its private art repo ("art" in module.json, tools/get-art.sh),
+# or a folder outside git that ART_DIR points at
+art-private/

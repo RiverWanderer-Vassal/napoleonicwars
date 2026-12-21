@@ -1,0 +1,30 @@
+{
+  "name": "The Napoleonic Wars",
+  "short": "TNW",
+  "package": "napoleonicwars",
+  "version": "0.1.0",
+  "description": "The Napoleonic Wars",
+  "vassalVersion": "3.8.0",
+  "sides": [
+    "Blue",
+    "Red",
+    "Solitaire"
+  ],
+  "deliverDir": "~/Library/Mobile Documents/com~apple~CloudDocs/Claude Vassal Development/TNW",
+  "core": {
+    "repo": "https://github.com/RiverWanderer-Vassal/vassal-module-core",
+    "ref": "main"
+  },
+  "report": {
+    "id": "TheNapoleonicWars",
+    "vendor": "GMT Games",
+    "designer": "",
+    "series": "",
+    "blurb": ""
+  },
+  "notice": [
+    "Vassal module produced under GMT Games' Fan Creation Policy (gmtgames.com/t-licensing.aspx).",
+    "All original game content for The Napoleonic Wars is copyright and TM GMT Games, LLC, and may be used only under that policy.",
+    "An unofficial community project; not an official GMT Games release."
+  ]
+}
