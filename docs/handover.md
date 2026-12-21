@@ -17,9 +17,15 @@ Status on 2026-12-21:
   the Baltic; Gibraltar on the S. Atlantic and W. Mediterranean.
 - Force limits and 1805 set-up from the Headquarters Displays (src/data/nations.json); leaders' ratings from the
   counters (src/data/leaders.json). Russia's HQ Display prints a leader limit of 8 but there are 7 Russian leader
-  counters: the module has the 7.
-- Counters: the rules mention a few 6- and 8-Unit pieces (2.2) for stacking; the community module has none, so
-  neither does this one (make change with 1, 2 and 4).
+  counters: the module has the 7, as the designer-side FAQ says ("There are only seven leaders, not eight",
+  boardgamers.org/specific/nappy.htm).
+- Counters: the rules show 6- and 8-Unit pieces (2.2) for stacking. They were real (the FAQ mentions their "late
+  addition"; the 2010 first-edition Vassal module has FR 6, FR 8, AU 6, PR 6, BR 6, RU 6) but the community module
+  we take art from has none, so neither does this one (make change with 1, 2 and 4).
+- 1812 Keys: the Playbook prints France 24, Austria 6, Prussia 2, but the listed set-up gives France 18, Austria 9,
+  Prussia 5 by the map (the 1813 and 1805 figures all match a count). The track ends at 20 in both editions; the
+  Key marker's +1 side is only for The Emperor Commands (card 1, 15.5). No ruling found (BGG unreadable to us).
+  Asked Mark 2026-12-21.
 - Card data (src/data/cards.json): number, title, CP, CP colour (red/green: a Neutral Proxy must play the event,
   5.31), Response/Battle/Foreign War bar, DISCARD, timed (hourglass, 6.19), "not playable in 1805" (6.18). The card
   text is GMT's and lives only in art-gmt `cards-text.json`.
