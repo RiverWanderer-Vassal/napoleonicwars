@@ -2,7 +2,7 @@
 """Sizes, places and names shared by art.py and build.py (game file)."""
 
 MAP_IMAGE = 'board.png'                 # 4317 x 3521: the map with the nine Headquarters Displays and the Control Chart
-ABOUT_IMAGE = 'about.png'               # drawn by art.py
+ABOUT_IMAGE = 'about.png'               # the box cover's top square (art.py): Vassal's About and the Dock icon
 MAP_W, MAP_H = 4317, 3521
 # the printed map inside its frame: duchies and sea zones (the tracks and boxes inside it are zones of their own)
 MAP_FRAME = (540, 690, 3795, 2800)
