@@ -3,14 +3,17 @@
   "short": "TNW",
   "package": "napoleonicwars",
   "version": "0.1.0",
-  "description": "The Napoleonic Wars",
+  "description": "The Napoleonic Wars (GMT, 2nd edition) - rules-enforced module with bots",
   "vassalVersion": "3.8.0",
   "sides": [
-    "Blue",
-    "Red",
+    "France",
+    "Britain",
+    "Austria",
+    "Russia",
+    "Prussia",
     "Solitaire"
   ],
-  "deliverDir": "~/Library/Mobile Documents/com~apple~CloudDocs/Claude Vassal Development/TNW",
+  "deliverDir": "~/Library/Mobile Documents/com~apple~CloudDocs/Claude Vassal Development/The Napoleonic Wars",
   "core": {
     "repo": "https://github.com/RiverWanderer-Vassal/vassal-module-core",
     "ref": "main"
@@ -18,13 +21,17 @@
   "report": {
     "id": "TheNapoleonicWars",
     "vendor": "GMT Games",
-    "designer": "",
+    "designer": "Mark McLaughlin",
     "series": "",
-    "blurb": ""
+    "blurb": "Two to five player card-driven game of the Napoleonic Wars, 1805-1815"
   },
   "notice": [
     "Vassal module produced under GMT Games' Fan Creation Policy (gmtgames.com/t-licensing.aspx).",
     "All original game content for The Napoleonic Wars is copyright and TM GMT Games, LLC, and may be used only under that policy.",
     "An unofficial community project; not an official GMT Games release."
-  ]
+  ],
+  "art": {
+    "repo": "RiverWanderer-Vassal/art-gmt",
+    "path": "napoleonic-wars/art"
+  }
 }
