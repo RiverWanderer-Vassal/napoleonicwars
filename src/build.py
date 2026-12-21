@@ -15,7 +15,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import art  # noqa: E402
+import art
+import bevel  # noqa: E402
 import catalog as K  # noqa: E402
 import layout as L  # noqa: E402
 import vmod as V  # noqa: E402
@@ -80,6 +81,10 @@ KEY_FLIP, KEY_DEL = 70, 68          # Ctrl+F flip, Ctrl+D remove
 
 _missing = art.main(IMG, ART_DIR)
 print(f'art: {len(_missing)} stand-ins' + (' (no ART_DIR: GitHub build)' if not ART_DIR else f': {", ".join(_missing[:5])}'))
+# bevelled counters (core-rules "Art and files"; Mark, 2026-12-21: "bevelled counters will look better in games with
+# cardboard counters"): every counter picture, both sides, in the build's copies only; cards, map and charts are not
+_COUNTER_PICS = sorted({f for p in K.pieces() for f in p['pics']})
+print(f"bevel: {len(bevel.bevel_images(IMG, [f for f in _COUNTER_PICS if os.path.exists(os.path.join(IMG, f))]))} counter pictures")
 
 # ------------------------------------------------------------------ pieces
 _gpid = [0]
@@ -385,10 +390,36 @@ V.open_map(x, POOL, button='', icon='icon_pool.png', launch='false')
 V.board(x, POOL, L.POOL_IMAGE, [('Force Pool', V.rect(0, 0, L.POOL_W, L.POOL_H),
                                  [[n, px, py] for n, (px, py) in POOL_POINT.items()], None)])
 V.map_furniture(x, zoom_levels='0.4,0.5,0.7,1.0', zoom_start=3)
+# small stacks with a small offset, so each cell stays inside its row and every counter's edge shows (Mark,
+# 2026-12-21: tall stacks spilled into the next row and the Flags merged into one block): up to four stacks a cell,
+# in a square, at most a few counters high
+_i = max(k for k, line in enumerate(x.lines) if line.startswith(f'<{V.MAPP}StackMetrics '))
+x.lines[_i] = (f'<{V.MAPP}StackMetrics bottom="40" color="" disabled="false" downDistance="-6" exSepX="10" '
+               f'exSepY="16" top="38" unexSepX="3" unexSepY="3"/>')
+_TITLES = [t for _, t in L.POOL_COLS]
 for reg, items in POOL_AT.items():
     if items:
         px, py = POOL_POINT[reg]
-        V.setup_stack(x, POOL, reg, px, py, [(nm,) + piece(nm) for nm, k in items for _ in range(k)])
+        _q = L.POOL_WIDTHS[_TITLES.index(reg.split(': ')[1])] // 4 - 4
+        _QUAD = [(-_q, -30), (_q, -30), (-_q, 32), (_q, 32)]
+        pcs = [(nm,) + piece(nm) for nm, k in items for _ in range(k)]
+        if reg.endswith(': Markers'):
+            # one stack per kind of marker, so each shows: the small ones along the top, the wide ones (Peace
+            # modifier, Draw One) below
+            small = [(nm, k) for nm, k in items if K.size(CATALOG[nm])[0] <= 60]
+            wide = [(nm, k) for nm, k in items if K.size(CATALOG[nm])[0] > 60]
+            for i, (nm, k) in enumerate(small):
+                V.setup_stack(x, POOL, f'{reg} {nm}', px - 90 + 60 * i, py - 34, [(nm,) + piece(nm)] * k)
+            for i, (nm, k) in enumerate(sorted(wide, key=lambda t: K.size(CATALOG[t[0]])[0])):
+                V.setup_stack(x, POOL, f'{reg} {nm}', px + (0 if len(wide) == 1 else -80 if i == 0 else 46), py + 34, [(nm,) + piece(nm)] * k)
+            continue
+        if len(pcs) <= 5:
+            V.setup_stack(x, POOL, reg, px, py, pcs)
+            continue
+        per = max(5, -(-len(pcs) // 4))
+        for i in range(0, len(pcs), per):
+            dx, dy = _QUAD[i // per]
+            V.setup_stack(x, POOL, f'{reg} {i // per + 1}', px + dx, py + dy, pcs[i:i + per])
 x.close('VASSAL.build.module.Map')
 
 

@@ -1,7 +1,7 @@
 # The Napoleonic Wars: handover
 
 Status on 2026-12-21:
-- **Version:** v0.2.1 (`module.json`): the table plus the three scenarios' set-ups and the shared standards. Latest .vmod: `dist/` after `./build.sh`;
+- **Version:** v0.2.2 (`module.json`): the table plus the three scenarios' set-ups and the shared standards. Latest .vmod: `dist/` after `./build.sh`;
   delivered copy: iCloud "Claude Vassal Development/The Napoleonic Wars/TheNapoleonicWars.vmod" with its stub.
 - **Source art:** private art-gmt `napoleonic-wars/art` (community module TNW2E 1.1.1 pictures unchanged, the rules
   PDFs, `cards-text.json`), fetched by `./build.sh`; the community module itself in `napoleonic-wars/sources`.
@@ -44,6 +44,10 @@ Status on 2026-12-21:
   Decisions). Minors' consuls are off the track in
   1812/1813 (Diplomatic Track out of play); only +1 CP markers go in the Camps.
 - Force Pool window: every counter not in play by nation and kind (units, leaders, squadrons, Flags, markers).
+  Mark, 2026-12-21: tall stacks spilled and Flags merged; now stacks of at most ~5 (up to four a cell, offset 3 px),
+  one stack per marker kind, wider Squadrons/Markers columns (layout.POOL_WIDTHS). Bevelled counters (core bevel.py, synced core
+  f3371fa): every counter picture in K.pieces(), build copies only. `TEST_PROPS="-Dcheck.poolsnap=out/pool.png"
+  ./build.sh` draws the window to a picture.
 - Decks: the Draw Pile on the map's Draw Pile box (110 cards, shuffled); each minor's hand (and Prussia's) face down on
   its Proxy Deck box; Cards window: Discard Pile, Removed From Game. Each Power's hand is its own window (side-only;
   combined sides from 4.31 and Playbook 3: module.json sides, COMBINED in build.py and Setup.seats agree; the 1813

@@ -1,3 +1,8 @@
+v0.2.2
+- Force Pool: short stacks, up to four to a cell, so no stack spills into the next row and each counter's edge
+  shows; wider Squadrons and Markers columns; one stack for each kind of marker.
+- Bevelled counters: every counter has a raised cardboard edge, lit from the top left.
+
 v0.2.1
 - 1812: France starts on 18 Keys, Austria 9, Prussia 5 (the count of the set-up's flags; the Playbook's 24 would be
   off the track). The Imperial total, 34, which decides victory, is unchanged.

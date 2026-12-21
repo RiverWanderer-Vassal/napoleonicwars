@@ -37,6 +37,16 @@ public class Check extends VassalTest {
     final boolean custom = gm.getComponentsOf(VASSAL.build.AbstractConfigurable.class).stream()
       .anyMatch(c -> c.getClass().getName().endsWith(".Welcome"));
     expect("custom code loaded from the module", custom, !"false".equals(System.getProperty("expect.custom")));
+    // by hand: TEST_PROPS="-Dcheck.poolsnap=out/pool.png" ./build.sh draws the Force Pool window to a picture
+    final String poolSnap = System.getProperty("check.poolsnap");
+    if (poolSnap != null) {
+      final VASSAL.build.module.Map main = map;
+      map = VASSAL.build.module.Map.getMapById("Force Pool");
+      if (map == null) for (VASSAL.build.module.Map m : gm.getComponentsOf(VASSAL.build.module.Map.class))
+        if ("Force Pool".equals(m.getMapName())) map = m;
+      try { snapshot(poolSnap); } catch (Exception e) { throw new RuntimeException(e); }
+      map = main;
+    }
     if (!custom) return;   // every counter waits in the Force Pool until the Set-up window places them
     expect("a new game starts with no leader on the map (all wait in the Force Pool)", count("Napoleon"), 0);
     // by hand: TEST_PROPS="-Dcheck.scenario=1812 -Dcheck.players=2" ./build.sh sets up another scenario on the

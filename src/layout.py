@@ -26,7 +26,14 @@ POOL_IMAGE = 'forcepool.png'
 POOL_COLS = [('unit1', 'Infantry'), ('unit2', 'Cavalry'), ('unit4', 'Artillery'), ('leader', 'Leaders'),
              ('squadron', 'Squadrons'), ('flag', 'Flags'), ('marker', 'Markers')]
 POOL_LABEL_W, POOL_CELL_W, POOL_ROW_H, POOL_TOP = 230, 170, 150, 70
-POOL_W = POOL_LABEL_W + POOL_CELL_W * len(POOL_COLS) + 20
+# Squadrons (wide counters, up to four stacks) and Markers (the minors' "Draw One" is 167 wide) get wider cells
+POOL_WIDTHS = [POOL_CELL_W] * 4 + [210, POOL_CELL_W, 260]
+POOL_W = POOL_LABEL_W + sum(POOL_WIDTHS) + 20
+
+
+def pool_x(col):
+    """left edge of a Force Pool column"""
+    return POOL_LABEL_W + sum(POOL_WIDTHS[:col])
 POOL_H = POOL_TOP + POOL_ROW_H * 9 + 20
 
 ICONS = {'icon_d6.png': 'die', 'icon_notes.png': 'notes', 'icon_pool.png': 'pool', 'icon_deck.png': 'deck',
@@ -37,4 +44,4 @@ for _n in ('France', 'Britain', 'Austria', 'Russia', 'Prussia'):
 
 def pool_cell(row, col):
     """centre of a Force Pool cell (row: nation index, col: index in POOL_COLS)"""
-    return POOL_LABEL_W + POOL_CELL_W * col + POOL_CELL_W // 2, POOL_TOP + POOL_ROW_H * row + POOL_ROW_H // 2
+    return pool_x(col) + POOL_WIDTHS[col] // 2, POOL_TOP + POOL_ROW_H * row + POOL_ROW_H // 2

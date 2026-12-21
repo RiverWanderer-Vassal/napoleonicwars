@@ -111,8 +111,8 @@ def force_pool(path):
             d.text((24, ty), ln, font=f, fill=ink)
             ty += 32
         for c in range(len(L.POOL_COLS)):
-            x0 = L.POOL_LABEL_W + L.POOL_CELL_W * c
-            d.rectangle([x0 + 4, y0 + 4, x0 + L.POOL_CELL_W - 4, y0 + L.POOL_ROW_H - 4], outline=(150, 140, 110), width=2)
+            x0 = L.pool_x(c)
+            d.rectangle([x0 + 4, y0 + 4, x0 + L.POOL_WIDTHS[c] - 4, y0 + L.POOL_ROW_H - 4], outline=(150, 140, 110), width=2)
     im.save(path)
 
 
