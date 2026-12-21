@@ -1,11 +1,12 @@
 # The Napoleonic Wars: handover
 
-Status on <date>:
+Status on 2026-12-21:
 - **Version:** v0.1.0 (`module.json`). Latest .vmod: `dist/` after `./build.sh`; delivered copy: `<deliverDir>/<Name>.vmod` with its stub; release copy for players: <where, e.g. Dropbox or the Vassal Module Library>.
-- **Source art:** <where the scans or originals live>; build inputs in `assets/` or `ART_DIR=<path>` (and the copy in the delivery folder).
+- **Source art:** private art-gmt `napoleonic-wars/art` (community module TNW2E 1.1.1 pictures, rules PDFs), fetched by `./build.sh`; the module itself in `napoleonic-wars/sources`.
+- **Plan:** docs/plan.md (milestones v0.1 to v1.0). Started 2026-12-21 from the core template (core 296c247).
 
 ## Decisions and rulings
-- <date>: <ruling> (who decided, and the source)
+- 2026-12-21: rules source is the 2008 living rules v1.3f and Playbook (Mark gave the links). An AI-written "rules and errata" PDF is not used for rulings.
 
 ## Module
 - Maps, boards and zones: <summary>
