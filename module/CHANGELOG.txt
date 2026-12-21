@@ -1,3 +1,7 @@
+v0.2.3
+- About: the 2nd edition box cover with the title and version; the cover and Find a copy open GMT's page.
+- Mac Dock icon: the top of the box cover.
+
 v0.2.2
 - Force Pool: short stacks, up to four to a cell, so no stack spills into the next row and each counter's edge
   shows; wider Squadrons and Markers columns; one stack for each kind of marker.
