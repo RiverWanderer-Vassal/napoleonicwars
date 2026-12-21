@@ -17,14 +17,15 @@ final class GameAbout {
   private GameAbout() { }
 
   /** The designer, as the rule book credits them ("Ed Beach"); empty: none. */
-  static final String DESIGNER = "";
+  static final String DESIGNER = "Mark McLaughlin";
   /** The publisher as its notices name it ("GMT Games"); empty: no notice (the example game has none). */
   static final String PUBLISHER = "GMT Games";
   /** The publisher's fan or electronic-module policy, and its page; null when it has published none. */
   static final String POLICY_NAME = "Fan Creation Policy";
   static final String POLICY_URL = "https://www.gmtgames.com/t-licensing.aspx";
-  /** The publisher's page for the game (About > Find a copy); null in a Guest build or when it has none. */
-  static final String FIND_COPY = null;
+  /** The publisher's page for the game (About > Find a copy); null in a Guest build or when it has none. GMT now
+   *  sells the game as the 25th Anniversary Edition; the 2nd edition is out of print (checked 2026-12-21). */
+  static final String FIND_COPY = "https://www.gmtgames.com/p-1267-the-napoleonic-wars-25th-anniversary-editon.aspx";
   /** Who makes and runs the modules, for the Privacy page. */
   static final String MAKER = "RiverWanderer-Vassal";
   /** The Privacy page's date: change it with its text. */
@@ -38,7 +39,7 @@ final class GameAbout {
     final String game = gm.getGameName();
     final About.Spec s = new About.Spec()
       .name(gm.getLocalizedGameName())
-      .picture(About.image("about.png"))   // art, title and version only: no other words in the picture
+      .picture(About.image("about-window.png"))   // box cover, title and version only (src/art.py about_window)
       .heading(About.heading(DESIGNER, game))
       .credits(text("CREDITS.txt"))
       .findCopy(FIND_COPY)
@@ -46,7 +47,8 @@ final class GameAbout {
       // only the features this module really has (the template has them all)
       .privacy(Privacy.html(MAKER, Privacy.all(), PRIVACY_UPDATED));
     if (!PUBLISHER.isEmpty()) s.notice(About.notice(PUBLISHER, POLICY_NAME, POLICY_URL, game, DESIGNER));
-    // a box cover: s.box(vbase.about.Box.rect(x, y, w, h, "<publisher's page>", "<box name>").lift(About.image("box.png"), cx, cy, h, deg));
+    // the box cover (left of the picture, 666 x 882 pixels) opens the game's page at GMT
+    s.box(vbase.about.Box.rect(0, 0, 666, 882, FIND_COPY, "The Napoleonic Wars at GMT Games"));
     return s;
   }
 

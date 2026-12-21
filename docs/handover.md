@@ -1,7 +1,7 @@
 # The Napoleonic Wars: handover
 
 Status on 2026-12-21:
-- **Version:** v0.2.2 (`module.json`): the table plus the three scenarios' set-ups and the shared standards. Latest .vmod: `dist/` after `./build.sh`;
+- **Version:** v0.2.3 (`module.json`): the table plus the three scenarios' set-ups and the shared standards. Latest .vmod: `dist/` after `./build.sh`;
   delivered copy: iCloud "Claude Vassal Development/The Napoleonic Wars/TheNapoleonicWars.vmod" with its stub.
 - **Source art:** private art-gmt `napoleonic-wars/art` (community module TNW2E 1.1.1 pictures unchanged, the rules
   PDFs, `cards-text.json`), fetched by `./build.sh`; the community module itself in `napoleonic-wars/sources`.
@@ -55,6 +55,11 @@ Status on 2026-12-21:
 - Pieces: Ctrl+F flips (squadron in Port, leader to Unit, Flag to French side, Consul/Keys +1), Ctrl+D removes; both
   logged. Markers window: game markers. Charts: Battleground, Control Chart, Sequence of Play. Help: guide and the GMT
   rules links (help/rules.html).
+- About (GameAbout.java, core-rules "About"): the 2nd edition box cover (art-gmt `TNW_cover_2nd.jpg`, BGG pic1445591,
+  666x882, the largest found) with a panel giving the title and version (src/art.py about_window, at the cover's own
+  pixels); the cover opens GMT's page, as does Find a copy (GMT now sells the 25th Anniversary Edition, p-1267). The
+  Dock icon and Vassal's own About picture are the cover's top square (about.png). Mark, 2026-12-21, of the old drawn
+  placeholder: "this bland and crap. What happenned to using the box art ??"
 - data/map.txt and data/cards.txt in the .vmod: the map and card data for the rules code (v0.2 on).
 
 ## Standards (as Here I Stand)

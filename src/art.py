@@ -6,7 +6,8 @@ The game's art (map with Headquarters Displays, counters, cards, charts: GMT's, 
 docs/copyright.md) lives in the private repo RiverWanderer-Vassal/art-gmt (napoleonic-wars/art), never in this repo.
 build.sh fetches it (tools/get-art.sh) and points ART_DIR at it; each file is copied unchanged. Without it (GitHub
 builds) a plain stand-in of the same size is drawn for each picture in src/data/art-sizes.tsv. This file also draws
-what the game has no picture for: the Force Pool, the card table, the About picture and the toolbar icons.
+what the game has no picture for: the Force Pool, the card table, the About
+picture and Dock icon (from the box cover) and the toolbar icons.
 """
 import os
 import shutil
@@ -130,17 +131,38 @@ def cards_table(path):
     im.save(path)
 
 
-def about(path, title):
-    im = Image.new('RGB', (640, 400), (34, 50, 90))
+COVER = 'TNW_cover_2nd.jpg'               # the 2nd edition box cover (BGG pic1445591, 666 x 882 original), art-gmt
+ABOUT_WINDOW = 'about-window.png'
+DOCK_CROP = (0, 0, 666, 666)              # the cover's top square: the title and Napoleon's portrait
+
+
+def about(out):
+    """The Dock icon picture (core's Vassal fix draws the Mac Dock icon from Vassal's About picture): the top square
+    of the 2nd edition box cover at the cover's own pixels, never resized (Mark, 2026-12-21: "What happenned to using
+    the box art ??"). Without the publisher art the cover is a same-size stand-in."""
+    Image.open(os.path.join(out, COVER)).convert('RGB').crop(DOCK_CROP).save(os.path.join(out, L.ABOUT_IMAGE))
+
+
+def about_window(out, title, version):
+    """The About window's picture (core-rules "About"): the box cover at its own pixels and a panel beside it with
+    the module's title and version, and no other words."""
+    cover = Image.open(os.path.join(out, COVER)).convert('RGB')
+    w, h = cover.size
+    pw = h * 3 // 5
+    im = Image.new('RGB', (w + pw, h), (34, 50, 90))
+    im.paste(cover, (0, 0))
     d = ImageDraw.Draw(im)
-    for k, col in enumerate(NATION_RGB.values()):
-        d.rectangle([40 + k * 62, 300, 88 + k * 62, 330], fill=col)
-    f = font(44)
-    y = 120
-    for ln in wrap(d, title, f, 560):
-        d.text((320 - d.textlength(ln, font=f) / 2, y), ln, font=f, fill=(246, 239, 220))
-        y += 54
-    im.save(path)
+    big, small = h // 12, h // 26
+    lines = wrap(d, title, font(big), pw - pw // 5)
+    lh = big * 6 // 5
+    y = h // 2 - (len(lines) * lh + small * 2) // 2
+    for ln in lines:
+        d.text((w + (pw - d.textlength(ln, font=font(big))) / 2, y), ln, font=font(big), fill=(246, 239, 220))
+        y += lh
+    y += small
+    v = 'Version ' + version
+    d.text((w + (pw - d.textlength(v, font=font(small, False))) / 2, y), v, font=font(small, False), fill=(210, 220, 235))
+    im.save(os.path.join(out, ABOUT_WINDOW))
 
 
 def sizes():
@@ -176,7 +198,7 @@ def stand_in(path, w, h):
     im.save(path)
 
 
-def main(out, art_dir=None):
+def main(out, art_dir=None, version='0'):
     """Copy the publisher art from art_dir unchanged; draw a stand-in for any picture it lacks. Returns the
     names drawn as stand-ins."""
     os.makedirs(out, exist_ok=True)
@@ -190,7 +212,8 @@ def main(out, art_dir=None):
             missing.append(f)
     cards_table(os.path.join(out, L.CARDS_TABLE))
     force_pool(os.path.join(out, L.POOL_IMAGE))
-    about(os.path.join(out, L.ABOUT_IMAGE), 'The Napoleonic Wars')
+    about(out)
+    about_window(out, 'The Napoleonic Wars', version)
     for f, g in L.ICONS.items():
         icon(os.path.join(out, f), g)
     return missing

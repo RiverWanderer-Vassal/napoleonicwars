@@ -79,7 +79,7 @@ check_map_data()
 MAIN, TABLE, POOL = 'Europe', 'Cards', 'Force Pool'
 KEY_FLIP, KEY_DEL = 70, 68          # Ctrl+F flip, Ctrl+D remove
 
-_missing = art.main(IMG, ART_DIR)
+_missing = art.main(IMG, ART_DIR, VERSION)
 print(f'art: {len(_missing)} stand-ins' + (' (no ART_DIR: GitHub build)' if not ART_DIR else f': {", ".join(_missing[:5])}'))
 # bevelled counters (core-rules "Art and files"; Mark, 2026-12-21: "bevelled counters will look better in games with
 # cardboard counters"): every counter picture, both sides, in the build's copies only; cards, map and charts are not
