@@ -1,3 +1,10 @@
+v0.2.0
+- Scenarios: a new game opens a Set-up window: 1805 (2 to 5 players), 1812 or 1813 (2 or 3 players, Playbook 3).
+  It places every piece from the Force Pool, sets the tracks and camps, shuffles and deals the hands, and logs who
+  plays what. Seats for 2 and 3 players are sides of their own (e.g. "Imperial (1812)").
+- Undo and Redo buttons (the last drag, roll or set-up), Fair Play dice (Roll dice button), Discord status with the
+  scenario and turn, Help > Report an issue registered for this module.
+
 v0.1.0
 - The table: map with Control Chart and Headquarters Displays, all counters in a Force Pool, 110 cards in the Draw
   Pile, hands for each Power, minors' hands on their Displays, charts, and the 1805 set-up for five players.

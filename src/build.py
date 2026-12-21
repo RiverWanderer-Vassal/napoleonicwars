@@ -185,59 +185,113 @@ for _, _, regs, _ in ZONES:
     for n, x, y in regs:
         POINT[n] = (x, y)
 
-# ------------------------------------------------------------------ the 1805 set-up (4.1, 4.2)
-AT = {}          # place -> [(piece name, side)]
-USED = {}        # piece name -> counters placed
-
-
-def put(place, name, side=1):
-    AT.setdefault(place, []).append((name, side))
-    USED[name] = USED.get(name, 0) + 1
-
-
+# ------------------------------------------------------------------ scenarios (src/data/scenarios.json)
+# Every counter starts in the Force Pool; a new game's Set-up window (java Setup) moves the chosen scenario's pieces
+# out of it, by the lines written here to scenarios/<key>.txt:
+#   L|text                         a line for the log
+#   V|property|value               a global property
+#   P|players|place|x|y|piece|side a piece from the Force Pool to a place on the map (players: "" or the counts it is for)
+#   D|players|hand|count           cards dealt from the Draw Pile to a Power's hand window or a minor's deck
+#   A|card                         a card from the Draw Pile face up in the Active Events box
+SCEN = load('scenarios.json')['scenarios']
 UNIT = {'inf': 'infantry (1 Unit)', 'cav': 'cavalry (2 Units)', 'art': 'artillery (4 Units)'}
-for n in K.ORDER:
-    adj = K.ADJ[n]
-    for place, items in NATIONS[n]['setup'].items():
-        assert place in DUCHY or place in SEA, f'{n} set-up: {place}'
-        for it in items:
-            if it in UNIT:
-                put(place, f'{adj} {UNIT[it]}')
-            elif it in ('sq', 'sqb'):
-                # a Squadron in a duchy is in its Port, back side up (2.2); "with Build marker" on the HQ Display
-                put(place, f'{adj} squadron', 2 if place in DUCHY else 1)
-                if it == 'sqb':
-                    put(place, 'Naval Build')
-            else:
-                assert CATALOG[it]['kind'] == 'leader' and CATALOG[it]['nation'] == n, it
-                put(place, it)
-    put(f"Key {NATIONS[n]['keys']}", f'{adj} Keys')        # 4.2: where indicated on the Key Control Track
-# Consuls (4.2): Powers in their Camps; minors where the Diplomatic Track names them; the Prussian Consul on its
-# Headquarters Display with five players (Unaligned with four or fewer: Setup in v0.2 asks how many play)
-for n in ('Britain', 'Austria', 'Russia'):
-    put('Coalition Camp', f'{K.ADJ[n]} Consul')
-put('Imperial Camp', 'French Consul')
-put('Imperial Camp', 'Spanish +1 CP')
-put('French Pact', 'Spanish Consul')
-put('French Partner', 'Danish Consul')
-put('British Partner', 'Swedish Consul')
-put('Unaligned (Austrian row)', 'Ottoman Consul')
-put('Prussian HQ flag', 'Prussian Consul')
-POINT['Prussian HQ flag'] = L.HQ_FLAG['Prussia']
-put('Turn 1 (1805-06)', 'Turn')
-put('Movement Track: France', 'Impulse')
-put('Key 1', 'Impulse Round')
-for n in K.POWERS:          # one Resource per player's Power at "1" (five players)
-    put('Resource 1', f'{K.ADJ[n]} Resource')
-# a Flag on each Reserve's "Void" box (4.1); France's on the French side of Austrian Flags
+UNALIGNED_PLACE = {'Prussia': 'Unaligned (Prussian row)', 'Turkey': 'Unaligned (Austrian row)'}
 for n, pts in BOARD['void'].items():
     for i, pt in enumerate(pts):
-        key = f'{n} Reserve {i + 1} Void'
-        POINT[key] = tuple(pt)
-        put(key, 'Austrian Flag', 2) if n == 'France' else put(key, f'{K.ADJ[n]} Flag')
+        POINT[f'{n} Reserve {i + 1} Void'] = tuple(pt)
+POINT['Prussian HQ flag'] = L.HQ_FLAG['Prussia']
+for _b in BOARD['boxes']:   # boxes without places of their own (Active Events...): their centre
+    POINT.setdefault(BOX_NAME.get(_b['name'], _b['name']), (_b['x'], _b['y']))
+for n in K.ORDER:
+    POINT[f'Regroup Box: {n}'] = POINT[f'Regroup Box: {n}']
+# 1805 resources: one Resource per player, on one of the Powers that player commands (4.2); the player may move it
+RESOURCE_SEATS = {5: K.POWERS, 4: ['France', 'Britain', 'Austria', 'Russia'], 3: ['France', 'Britain', 'Russia'],
+                  2: ['France', 'Britain']}
+FLAG_BACK = {}   # a French Flag is backed by the duchy's own nation where it can be (rules 7, Flags)
 
-# what is left goes in the Force Pool, by nation and kind
-POOL_COL = {'unit': None, 'leader': 3, 'squadron': 4, 'flag': 5}
+
+def scenario_lines(sc):
+    out, used = [], {}
+
+    def put(place, name, side=1, players=''):
+        assert place in POINT, f"{sc['key']}: no place {place}"
+        x0, y0 = POINT[place]
+        used[name] = used.get(name, 0) + 1
+        out.append(f'P|{players}|{place}|{x0}|{y0}|{name}|{side}')
+
+    out.append(f"L|Scenario: {sc['title']}.")
+    out.append(f"V|Scenario|{sc['key']}")
+    out.append(f"V|Turn|{sc['turn']}")
+    setup = sc.get('setup')
+    if sc.get('units') == 'hq':
+        setup = {n: NATIONS[n]['setup'] for n in K.ORDER}
+    for n, places in setup.items():
+        adj = K.ADJ[n]
+        for place, items in places.items():
+            where = f'Regroup Box: {n}' if place == 'Regroup' else place
+            assert where in DUCHY or where in SEA or where.startswith('Regroup'), f"{sc['key']} {n}: {place}"
+            for it in items:
+                if it in UNIT:
+                    put(where, f'{adj} {UNIT[it]}')
+                elif it in ('sq', 'sqb'):
+                    # a Squadron in a duchy is in its Port, back side up (2.2); "with Build marker" on the HQ Display
+                    put(where, f'{adj} squadron', 2 if where in DUCHY else 1)
+                    if it == 'sqb':
+                        out.append(f"P||{where}|{POINT[where][0]}|{POINT[where][1]}|Naval Build|1")
+                else:
+                    assert CATALOG[it]['kind'] == 'leader' and CATALOG[it]['nation'] == n, (sc['key'], it)
+                    put(where, it)
+    keys = {n: NATIONS[n]['keys'] for n in K.ORDER} if sc['keys'] == 'hq' else sc['keys']
+    for n, k in keys.items():
+        # the Key Control Track ends at 20: a nation with more (France, 24 in 1812) sits on 20 and the log says so
+        put(f'Key {min(k, 20)}', f'{K.ADJ[n]} Keys')
+        if k > 20:
+            out.append(f'L|{n} has {k} Keys: its Key marker sits on 20, the end of the Key Control Track.')
+    for camp, names in sc['camps'].items():
+        for nm in names:
+            put(camp, nm)
+    for place, nm in sc.get('consuls', {}).items():
+        put(place, nm)
+    if sc['key'] == '1805':
+        # the Prussian Consul: on its Headquarters Display with five players, Unaligned with four or fewer (4.2)
+        put('Prussian HQ flag', 'Prussian Consul', players='5')
+        used['Prussian Consul'] -= 1
+        put('Unaligned (Prussian row)', 'Prussian Consul', players='2,3,4')
+        for count, seats in RESOURCE_SEATS.items():
+            for n in seats:
+                put('Resource 1', f'{K.ADJ[n]} Resource', players=str(count))
+                used[f'{K.ADJ[n]} Resource'] -= 1
+    else:
+        for n in sc['resources']:
+            put('Resource 1', f'{K.ADJ[n]} Resource')
+    put(f"Turn {sc['turn']} ({ {1: '1805-06', 2: '1807-08', 3: '1809-10', 4: '1811-12', 5: '1813-14', 6: '1815'}[sc['turn']] })", 'Turn')
+    put(f"Movement Track: {sc['impulse']}", 'Impulse')
+    put('Key 1', 'Impulse Round')
+    # Flags: a Flag of the nation on each Reserve's Void box (4.1); France's on the French side of Austrian Flags
+    voids = [(n, i + 1) for n, pts in BOARD['void'].items() for i in range(len(pts))] if sc['void'] == 'all' else [tuple(v) for v in sc['void']]
+    for n, i in voids:
+        put(f'{n} Reserve {i} Void', 'Austrian Flag' if n == 'France' else f'{K.ADJ[n]} Flag', 2 if n == 'France' else 1)
+    for n, places in sc.get('flags', {}).items():
+        for place in places:
+            owner = DUCHY[place]['nation']
+            if n == 'France':   # the French side of a Flag of the duchy's own nation (rules 7)
+                back = owner if owner in K.FLAGS and used.get(f'{K.ADJ[owner]} Flag', 0) < K.FLAGS[owner][2] else 'Austria'
+                put(place, f'{K.ADJ[back]} Flag', 2)
+            else:
+                put(place, f'{K.ADJ[n]} Flag')
+    for c in sc.get('active', []):
+        out.append(f'A|{c}')
+    for n, k in sc['hands'].items():
+        out.append(f"D||{n} hand|{k}")
+    for note in sc.get('notes', []):
+        out.append(f'L|{note}')
+    for name, k in used.items():
+        assert k <= CATALOG[name]['count'], f"{sc['key']}: {k} x {name}, {CATALOG[name]['count']} counters"
+    return out
+
+
+SCENARIO_FILES = {sc['key']: scenario_lines(sc) for sc in SCEN}
+# every counter starts in the Force Pool, by nation and kind (2.2); the scenario's Set-up takes its pieces out
 POOL_AT = {}     # region name -> [(piece name, count)]
 POOL_POINT = {}
 for r, n in enumerate(K.ORDER):
@@ -248,13 +302,9 @@ for r, n in enumerate(K.ORDER):
 for p in K.pieces():
     if not p['nation']:
         continue
-    left = p['count'] - USED.get(p['name'], 0)
-    assert left >= 0, f"{p['name']}: {USED.get(p['name'])} placed, {p['count']} counters"
-    if left == 0:
-        continue
     col = {'unit': 'Infantry' if p.get('size') == '1' else 'Cavalry' if p.get('size') == '2' else 'Artillery',
            'leader': 'Leaders', 'squadron': 'Squadrons', 'flag': 'Flags'}.get(p['kind'], 'Markers')
-    POOL_AT[f"{p['nation']} pool: {col}"].append((p['name'], left))
+    POOL_AT[f"{p['nation']} pool: {col}"].append((p['name'], p['count']))
 
 # ------------------------------------------------------------------ buildFile
 custom = os.path.isdir(os.path.join(OUT, 'modcode', PKG))
@@ -273,12 +323,13 @@ V.roster(x, CFG['sides'])
 V.global_options(x, centerOnMove='Never')
 x.leaf('VASSAL.build.module.Chatter')
 x.leaf('VASSAL.build.module.KeyNamer')
-x.leaf(V.P + 'DiceButton', addToTotal=0, canDisable='false', disabledIcon='', hotkey='68,520', icon='icon_d6.png',
-       keepCount=1, keepDice='false', keepOption='>', lockAdd='false', lockDice='false', lockPlus='false',
-       lockSides='true', nDice=1, nSides=6, name='Roll dice', plus=0, prompt='true', propertyGate='',
-       reportFormat='** $PlayerSide$ rolls $nDice$ dice: $result$ *** <$PlayerName$>', reportTotal='false',
-       sortDice='true', text='', tooltip='Roll dice: asks how many (Alt+D)')
+# dice: the Roll dice button of the custom code (java Dice: Fair Play dice); a plain build keeps Vassal's own
+if not custom:
+    V.dice(x, 'Roll d6', hotkey='68,520', icon='icon_d6.png', tooltip='Roll one six-sided die (Alt+D)')
 x.leaf(V.P + 'PrototypesContainer')
+V.global_properties(x, [('Scenario', '', 'The scenario set up: 1805, 1812 or 1813 (rules 4; Playbook 3)'),
+                        ('Players', '', 'The number of players (4.3)'),
+                        ('Turn', '', 'The Turn (5)')])
 
 # ---- main map: the map, the Control Chart tracks and the nine Headquarters Displays
 V.open_map(x, MAIN)
@@ -286,9 +337,6 @@ V.board(x, MAIN, L.MAP_IMAGE, ZONES)
 V.map_furniture(x, zoom_levels='0.15,0.2,0.25,0.33,0.4,0.5,0.6,0.75,1.0,1.25', zoom_start=6)
 x.leaf('VASSAL.build.module.map.LayeredPieceCollection', description='Flags and markers under the units',
        layerOrder='Marker', property='Layer')
-for place, items in AT.items():
-    px, py = POINT[place]
-    V.setup_stack(x, MAIN, place, px, py, [(nm,) + piece(nm, side) for nm, side in items])
 
 
 def deck(name, px, py, owning, cards=(), face_down=True, shuffle=True):
@@ -354,7 +402,17 @@ def hand_detail(x):
 
 
 # ---- each Power's hand, seen only by its player (4.4) or a player holding it with others (4.31)
-COMBINED = {'Coalition (two players)': ('Britain', 'Russia', 'Austria'), 'Russia and Austria': ('Russia', 'Austria')}
+# the combined sides (4.31; Playbook 3): one person holds several Major Powers' hands. Keep in step with module.json
+# sides and Setup.seats.
+COMBINED = {'Coalition (1805, two players)': ('Britain', 'Russia', 'Austria'),
+            'Russia and Austria (1805)': ('Russia', 'Austria'),
+            'Imperial (1812)': ('France', 'Austria', 'Prussia'),
+            'Coalition (1812, two players)': ('Britain', 'Russia'),
+            'Coalition (1813, two players)': ('Britain', 'Russia', 'Prussia', 'Austria'),
+            'Britain and Austria (1813)': ('Britain', 'Austria'),
+            'Russia and Prussia (1813)': ('Russia', 'Prussia')}
+missing = [k for k in COMBINED if k not in CFG['sides']]
+assert not missing, f'module.json sides lacks {missing}'
 for pw in K.POWERS:
     hand = f'{pw} hand'
     sides = [pw] + [k for k, v in COMBINED.items() if pw in v]
@@ -407,6 +465,8 @@ x.close()
 V.notes(x, icon='icon_notes.png')
 if custom:
     x.leaf(f'{PKG}.Welcome')
+    # every map's mover records each drop for Undo (java TnwMover)
+    x.lines = [f'<{PKG}.TnwMover/>' if line == f'<{V.MAPP}PieceMover/>' else line for line in x.lines]
 x.close('VASSAL.launch.BasicModule')
 
 with open(os.path.join(WORK, 'buildFile.xml'), 'w', encoding='utf-8') as f:
@@ -421,8 +481,17 @@ for h in os.listdir(os.path.join(WORK, 'help')):
     if h.endswith('.html'):
         html = open(p, encoding='utf-8').read().replace('@NAME@', NAME).replace('@VERSION@', VERSION)
         open(p, 'w', encoding='utf-8').write(html)
-# the map and cards as data, for the rules code (v0.2 on)
+# the scenarios' set-ups, for the Set-up window (java Setup)
+os.makedirs(os.path.join(WORK, 'scenarios'))
 os.makedirs(os.path.join(WORK, 'data'))
+for key, lines in SCENARIO_FILES.items():
+    with open(os.path.join(WORK, 'scenarios', f'{key}.txt'), 'w', encoding='utf-8') as f:
+        f.write('\n'.join(lines) + '\n')
+with open(os.path.join(WORK, 'scenarios', 'index.txt'), 'w', encoding='utf-8') as f:
+    f.write(''.join(f"{sc['key']}|{sc['title']}|{','.join(map(str, sc['players']))}\n" for sc in SCEN))
+# the map and cards as data, for the rules code (v0.2 on)
+with open(os.path.join(WORK, 'data', 'places.txt'), 'w', encoding='utf-8') as f:
+    f.write(''.join(f'{n}|{x}|{y}\n' for n, (x, y) in POINT.items()))
 with open(os.path.join(WORK, 'data', 'map.txt'), 'w', encoding='utf-8') as f:
     for d in MAP['duchies']:
         f.write(f"D|{d['name']}|{d['x']}|{d['y']}|{d['nation']}|{d['kind']}|{d.get('also', '')}|{d['shape']}|"
@@ -454,6 +523,6 @@ dist = os.path.join(ROOT, 'dist', vmod_name)
 V.pack(WORK, dist)
 with open(os.path.join(OUT, 'vmod.txt'), 'w') as f:
     f.write(dist)
-print(f'wrote {dist}: {sum(len(v) for v in AT.values())} pieces set up, '
+print(f'wrote {dist}: {len(SCENARIO_FILES)} scenarios, '
       f'{sum(k for v in POOL_AT.values() for _, k in v)} in the Force Pool, {len(CARDS)} cards, '
       f'{len(MAP["duchies"])} duchies, custom code {"in" if custom else "none"}')

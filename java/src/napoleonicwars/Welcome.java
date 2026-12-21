@@ -9,7 +9,8 @@ import VASSAL.build.module.documentation.HelpFile;
 import VASSAL.command.Command;
 
 /**
- * Sample custom component: says hello in the chat when a game starts.
+ * The Napoleonic Wars' custom component: the Set-up window for a new game (Setup), Undo and Redo (Steps), the Fair
+ * Play dice button (Dice), and the shared services every module has (About, reports, Discord, turn-based play).
  * build.py adds {@code <napoleonicwars.Welcome/>} to the buildFile only when this code is compiled, so the
  * module also builds and loads as plain VASSAL. Rules for custom code (see CLAUDE.md):
  * standard Java and Vassal's public API only (no sun.*, jdk.internal.*, com.sun.*), nothing Vassal marks
@@ -32,18 +33,21 @@ public class Welcome extends AbstractConfigurable implements GameComponent {
     // Player may restart itself under the module's name, and then nothing else is set up here.
     // The About (core-rules, "About"): the standard About pattern, in the place the system puts About.
     if (vbase.vassalfix.VassalFix.install(GameAbout::show)) return;
+    Steps.install();          // Undo and Redo (core-rules, "Undo and Redo")
+    Dice.install();           // the Roll dice button, Fair Play dice (core-rules, "Fair Play dice")
     GameReports.install();   // every game logged; Help > Report and the test report (core-rules, "Reporting")
-    // the player's Discord status (core-rules, "Discord status"); a game adds turn(), bot() and so on
-    vbase.discord.DiscordStatus.start(new vbase.discord.DiscordStatus.Host() {
-      @Override public String name() { return GameModule.getGameModule().getGameName(); }
-      @Override public String asset() { return "vassal"; }   // a game uses its own picture's key
-      @Override public String turnBased() { return vbase.room.TurnBased.status(); }
-    });
+    TnwDiscord.install();     // Discord status: scenario and turn (core-rules, "Discord status")
     // Fair Play dice and turn-based play (core-rules, "Fair Play dice", "Turn-based play"): the report id is the
-    // module's label on the service. With no rules code, the side that moves keeps the move until it passes it
-    // (Turn-based > Pass the move to...); a game with rules returns the side whose decision comes next.
+    // module's label on the service. Until the turn engine comes (plan v0.2), the side that moves keeps the move
+    // until it passes it (Turn-based > Pass the move to...).
     final String service = "TheNapoleonicWars";
-    vbase.fair.FairPlay.start(() -> service);
+    vbase.fair.FairPlay.start(new vbase.fair.FairPlay.Host() {
+      @Override public String serviceModule() { return service; }
+      @Override public String label() {
+        final String sc = Setup.prop("Scenario");
+        return sc.isEmpty() ? "The Napoleonic Wars" : "The Napoleonic Wars " + sc;
+      }
+    });
     vbase.room.TurnBased.start(new vbase.room.TurnBased.Host() {
       @Override public String serviceModule() { return service; }
       @Override public String awaiting() {
@@ -67,6 +71,7 @@ public class Welcome extends AbstractConfigurable implements GameComponent {
     GameModule.getGameModule().getGameState().removeGameComponent(this);
     vmcore.Reports.uninstall();
     vbase.discord.DiscordStatus.stop();
+    Steps.uninstall();
     vbase.badge.PendingBadge.stop();
   }
 
@@ -82,9 +87,11 @@ public class Welcome extends AbstractConfigurable implements GameComponent {
         else vbase.ui.MapButtons.add(m, null);                                                         // zoom in, out, whole map
       }
     }
-    if (gameStarting) {
-      final GameModule gm = GameModule.getGameModule();
-      gm.warn("Welcome to " + gm.getGameName() + " v" + gm.getGameVersion());
+    Steps.STEPS.clear();      // a new, loaded or closed game: nothing to undo or redo
+    if (gameStarting && !java.awt.GraphicsEnvironment.isHeadless() && !Boolean.getBoolean("vmcore.test")
+        && !Boolean.getBoolean("vbase.test")) {
+      // a new game: the Set-up window once the table is drawn (a loaded game has pieces out of the pool: no window)
+      javax.swing.SwingUtilities.invokeLater(Setup::offer);
     }
   }
 

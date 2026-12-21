@@ -2,7 +2,7 @@
   "name": "The Napoleonic Wars",
   "short": "TNW",
   "package": "napoleonicwars",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The Napoleonic Wars (GMT, 2nd edition) - rules-enforced module with bots",
   "vassalVersion": "3.8.0",
   "sides": [
@@ -11,6 +11,13 @@
     "Austria",
     "Russia",
     "Prussia",
+    "Coalition (1805, two players)",
+    "Russia and Austria (1805)",
+    "Imperial (1812)",
+    "Coalition (1812, two players)",
+    "Coalition (1813, two players)",
+    "Britain and Austria (1813)",
+    "Russia and Prussia (1813)",
     "Solitaire"
   ],
   "deliverDir": "~/Library/Mobile Documents/com~apple~CloudDocs/Claude Vassal Development/The Napoleonic Wars",
