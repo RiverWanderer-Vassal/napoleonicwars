@@ -1,7 +1,7 @@
 # The Napoleonic Wars: handover
 
 Status on 2026-12-21:
-- **Version:** v0.2.0 (`module.json`): the table plus the three scenarios' set-ups and the shared standards. Latest .vmod: `dist/` after `./build.sh`;
+- **Version:** v0.2.1 (`module.json`): the table plus the three scenarios' set-ups and the shared standards. Latest .vmod: `dist/` after `./build.sh`;
   delivered copy: iCloud "Claude Vassal Development/The Napoleonic Wars/TheNapoleonicWars.vmod" with its stub.
 - **Source art:** private art-gmt `napoleonic-wars/art` (community module TNW2E 1.1.1 pictures unchanged, the rules
   PDFs, `cards-text.json`), fetched by `./build.sh`; the community module itself in `napoleonic-wars/sources`.
@@ -25,7 +25,8 @@ Status on 2026-12-21:
 - 1812 Keys: the Playbook prints France 24, Austria 6, Prussia 2, but the listed set-up gives France 18, Austria 9,
   Prussia 5 by the map (the 1813 and 1805 figures all match a count). The track ends at 20 in both editions; the
   Key marker's +1 side is only for The Emperor Commands (card 1, 15.5). No ruling found (BGG unreadable to us).
-  Asked Mark 2026-12-21.
+  None of the ~600 BGG threads raises it (read 2026-12-21). Mark chose (2026-12-21) the count from the map: France 18,
+  Austria 9, Prussia 5; the Imperial total 34 that 1812 rule 5 uses is the same either way (the build checks it).
 - Card data (src/data/cards.json): number, title, CP, CP colour (red/green: a Neutral Proxy must play the event,
   5.31), Response/Battle/Foreign War bar, DISCARD, timed (hourglass, 6.19), "not playable in 1805" (6.18). The card
   text is GMT's and lives only in art-gmt `cards-text.json`.
@@ -39,8 +40,8 @@ Status on 2026-12-21:
 - Set-up (Setup.java, src/data/scenarios.json): every counter starts in the Force Pool; a new game opens the Set-up
   window (scenario, players). build.py turns scenarios.json into scenarios/<key>.txt lines (L log, V property,
   P place a piece, D deal, A Active Event) and data/places.txt; Setup.run plays them as one Command (undoable).
-  1805: 4.1-4.4 (Prussian Consul and Resources by player count). 1812/1813: Playbook 3 pages 16-17. Keys above 20
-  (France 24 in 1812) sit on Key 20 with a log line: open question for Mark. Minors' consuls are off the track in
+  1805: 4.1-4.4 (Prussian Consul and Resources by player count). 1812/1813: Playbook 3 pages 16-17 (1812 Keys: see
+  Decisions). Minors' consuls are off the track in
   1812/1813 (Diplomatic Track out of play); only +1 CP markers go in the Camps.
 - Force Pool window: every counter not in play by nation and kind (units, leaders, squadrons, Flags, markers).
 - Decks: the Draw Pile on the map's Draw Pile box (110 cards, shuffled); each minor's hand (and Prussia's) face down on

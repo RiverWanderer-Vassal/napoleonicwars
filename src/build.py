@@ -243,10 +243,13 @@ def scenario_lines(sc):
                     put(where, it)
     keys = {n: NATIONS[n]['keys'] for n in K.ORDER} if sc['keys'] == 'hq' else sc['keys']
     for n, k in keys.items():
-        # the Key Control Track ends at 20: a nation with more (France, 24 in 1812) sits on 20 and the log says so
-        put(f'Key {min(k, 20)}', f'{K.ADJ[n]} Keys')
-        if k > 20:
-            out.append(f'L|{n} has {k} Keys: its Key marker sits on 20, the end of the Key Control Track.')
+        assert 0 <= k <= 20, f'{sc["key"]}: {n} Keys {k} off the Key Control Track (0-20)'
+        put(f'Key {k}', f'{K.ADJ[n]} Keys')
+    if sc['key'] == '1812':
+        # 1812 rule 5 (Playbook 3): victory subtracts 34 for the Imperials and 19 for the Coalition
+        imp = sum(keys[n] for n in ('France', 'Austria', 'Prussia', 'Denmark'))
+        coa = sum(keys[n] for n in ('Britain', 'Russia', 'Spain', 'Sweden'))
+        assert (imp, coa) == (34, 19), ('1812 camp Keys', imp, coa)
     for camp, names in sc['camps'].items():
         for nm in names:
             put(camp, nm)
