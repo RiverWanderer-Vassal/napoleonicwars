@@ -15,7 +15,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import art  # noqa: E402
+import art
+import bevel  # noqa: E402
 import catalog as K  # noqa: E402
 import layout as L  # noqa: E402
 import vmod as V  # noqa: E402
@@ -80,6 +81,10 @@ KEY_FLIP, KEY_DEL = 70, 68          # Ctrl+F flip, Ctrl+D remove
 
 _missing = art.main(IMG, ART_DIR)
 print(f'art: {len(_missing)} stand-ins' + (' (no ART_DIR: GitHub build)' if not ART_DIR else f': {", ".join(_missing[:5])}'))
+# bevelled counters (core-rules "Art and files"; Mark, 2026-12-21: "bevelled counters will look better in games with
+# cardboard counters"): every counter picture, both sides, in the build's copies only; cards, map and charts are not
+_COUNTER_PICS = sorted({f for p in K.pieces() for f in p['pics']})
+print(f"bevel: {len(bevel.bevel_images(IMG, [f for f in _COUNTER_PICS if os.path.exists(os.path.join(IMG, f))]))} counter pictures")
 
 # ------------------------------------------------------------------ pieces
 _gpid = [0]
