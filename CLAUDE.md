@@ -17,8 +17,10 @@ which core commit they match. Don't edit them here: change them in core (the cor
   Austria, Russia, Prussia; Minors Ottoman Turks, Spain, Sweden, Denmark; 2-5 players (4.3).
 - Rules source: GMT's living rules v1.3f (2008) and the Playbook, in art-gmt `napoleonic-wars/art/rules` and the
   project's files at napoleonicwars/rules (with .txt extracts). Cite the rule number in every "Rules check" line and
-  code comment. The rule book beats Mark's suggestions; tell him when they differ. No official FAQ found yet; an
-  AI-written "rules and errata" summary (2026-12-21) is not a source.
+  code comment. The rule book beats Mark's suggestions; tell him when they differ. Designer-side FAQ and errata
+  (for living rules v1.2, 2003): http://www.boardgamers.org/specific/nappy.htm (found 2026-12-21; e.g. Russia has
+  seven leaders, not eight). Community FAQ index: rulespal.com/napoleonic-wars/faq (unofficial). An AI-written
+  "rules and errata" summary (2026-12-21) is not a source.
 - Art: community module TNW2E 1.1.1, in art-gmt `napoleonic-wars/art` (fetched by `./build.sh`); assumed covered by
   GMT's standing Vassal approval, as for Here I Stand. Card text goes in art-gmt, never in this repo.
 - Public-ready repo, code only: never commit GMT's art, rule books, card text or scans here.
