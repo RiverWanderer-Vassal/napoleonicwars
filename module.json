@@ -2,7 +2,7 @@
   "name": "The Napoleonic Wars",
   "short": "TNW",
   "package": "napoleonicwars",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "The Napoleonic Wars (GMT, 2nd edition) - rules-enforced module with bots",
   "vassalVersion": "3.8.0",
   "sides": [
