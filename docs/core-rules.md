@@ -145,6 +145,11 @@ service refuses (not this seat's turn, no connection) is kept, reported in the c
 - **Test:** `TEST_PROPS="-Dvbase.diceUrl=http://127.0.0.1:8787" ./build.sh` against a local service (`wrangler dev`
   with the module in MODULES) plays start, moves both ways and join (test/CheckTurnBased.java); without it only the
   log hook is checked.
+- **Anyone up for a game? (Mark, 2026-12-22):** Tools > Anyone up for a game?… comes with `TurnBased.start` and posts the
+  player's ask for an opponent in the channel Mark chose on the Vassal Integration Services Discord server (vassal-base
+  `docs/rooms.md`). A module gives it nothing more than its Host: `label()` fills in the scenario, `sides()` the sides
+  and how many players fill the game. The service decides who may ask: add a new module's report id to `LFG.modules`
+  in fairplay-service `wrangler.jsonc` (Mark deploys). The C&C UE modules have their own.
 
 ## Hidden hands (every module with private cards; Mark, 2026-12-09)
 In a game between people on different computers, a card only its holder may see is dealt by the Fair Play service,

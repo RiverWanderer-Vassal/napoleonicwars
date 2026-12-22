@@ -57,6 +57,19 @@ public class Check extends VassalTest {
       System.out.println("ok   " + other + " set up: Napoleon in " + loc(find("Napoleon")));
       return;
     }
+    // "Anyone up for a game?" asks for the sides in play (TurnBased.Host.sides): each seat is a roster side
+    try {
+      final Class<?> c = gm.getDataArchive().loadClass("napoleonicwars.Setup");
+      final java.lang.reflect.Method sides = c.getDeclaredMethod("sides", String.class, int.class);
+      sides.setAccessible(true);
+      final java.util.List<String> roster = java.util.Arrays.asList(gm.getPlayerRoster().getUntranslatedSides());
+      for (Object[] k : new Object[][] {{"1805", 2}, {"1805", 3}, {"1805", 4}, {"1805", 5}, {"1812", 2}, {"1812", 3}, {"1813", 2}, {"1813", 3}}) {
+        @SuppressWarnings("unchecked") final java.util.List<String> got = (java.util.List<String>) sides.invoke(null, k[0], k[1]);
+        expect("sides in play, " + k[0] + " with " + k[1] + " players, are roster sides: " + got,
+          got.size() == (Integer) k[1] && roster.containsAll(got), true);
+      }
+    }
+    catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
     setUp(gm, "1805", 5);
     // the 1805 set-up (4.1, 4.2): leaders, Squadrons, Consuls and markers where the HQ Displays and Control Chart say
     expect("Napoleon starts in", loc(find("Napoleon")), "Artois");

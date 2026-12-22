@@ -76,6 +76,19 @@ final class Setup {
     }
   }
 
+  /** The roster sides in play (module.json sides) for a scenario and number of players: each seat's side name, the
+   *  part before its description. Before set-up (no scenario yet), the five Major Powers (4.3). */
+  static List<String> sides(String scenario, int players) {
+    if (scenario == null || scenario.isEmpty() || players < 2) return List.of("France", "Britain", "Austria", "Russia", "Prussia");
+    final List<String> out = new java.util.ArrayList<>();
+    for (final String seat : seats(scenario, players)) {
+      String n = (seat.contains(":") ? seat.split(":", 2) : seat.split(",", 2))[0].trim();   // "Coalition (1805, two players): ..."
+      if (n.endsWith(")") && !n.matches(".*\\(18\\d\\d.*")) n = n.substring(0, n.indexOf(" (")).trim();   // "Russia (Prussia a Proxy)"
+      out.add(n);
+    }
+    return out;
+  }
+
   /** True if nothing has been taken out of the Force Pool yet (a new game). */
   static boolean tableEmpty() {
     final Map m = findMap(MAIN);

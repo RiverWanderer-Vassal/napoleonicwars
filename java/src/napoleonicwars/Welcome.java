@@ -54,6 +54,18 @@ public class Welcome extends AbstractConfigurable implements GameComponent {
         final String me = VASSAL.build.module.PlayerRoster.getMySide();
         return me == null || me.isEmpty() || VASSAL.build.module.PlayerRoster.isSoloSide(me) ? "France" : me;
       }
+      // the scenario for the room, Discord notes and "Anyone up for a game?" (core-rules, "Turn-based play")
+      @Override public String label() {
+        final String sc = Setup.prop("Scenario");
+        for (final String[] f : Setup.scenarios()) if (f[0].equals(sc)) return f[1].replaceAll("\\s*\\(.*\\)$", "");   // "1805: the Campaign Game"
+        return sc.isEmpty() ? "The Napoleonic Wars" : sc;
+      }
+      // only the sides in play in this scenario and player count (4.3, 4.31; Playbook 3): the ask ends once all are in
+      @Override public java.util.List<String> sides() {
+        int n = 0;
+        try { n = Integer.parseInt(Setup.prop("Players")); } catch (NumberFormatException ignored) { }
+        return Setup.sides(Setup.prop("Scenario"), n);
+      }
     });
     // The pending-moves badge (core-rules, "Pending-moves badge"): a preference, asked once for all the player's modules;
     // the key is the module's release key (release.key in module.json, else the report id in lower case)

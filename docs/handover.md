@@ -1,7 +1,7 @@
 # The Napoleonic Wars: handover
 
 Status on 2026-12-21:
-- **Version:** v0.2.3 (`module.json`): the table plus the three scenarios' set-ups and the shared standards. Latest .vmod: `dist/` after `./build.sh`;
+- **Version:** v0.2.4 (`module.json`): the table plus the three scenarios' set-ups and the shared standards. Latest .vmod: `dist/` after `./build.sh`;
   delivered copy: iCloud "Claude Vassal Development/The Napoleonic Wars/TheNapoleonicWars.vmod" with its stub.
 - **Source art:** private art-gmt `napoleonic-wars/art` (community module TNW2E 1.1.1 pictures unchanged, the rules
   PDFs, `cards-text.json`), fetched by `./build.sh`; the community module itself in `napoleonic-wars/sources`.
@@ -65,6 +65,9 @@ Status on 2026-12-21:
 ## Standards (as Here I Stand)
 - Undo/Redo: Steps.java (vbase.undo), recording drags (TnwMover replaces PieceMover on every map), rolls (Dice) and
   the set-up. Not yet recorded: Ctrl+F/Ctrl+D on pieces (comes with the rules engine's actions).
+- Anyone up for a game? (core 22c974d, base v0.22.0): Tools menu, Discord post. Welcome's TurnBased host gives the
+  scenario title as label() and Setup.sides(scenario, players) as sides(), so the ask ends once those seats are in.
+  Asking stays off until the dice service 0.6.39 is deployed. Privacy date 22 December 2026.
 - Fair Play dice: Dice.java (toolbar "Roll dice"). Discord status: TnwDiscord.java, asset "napoleonicwars" (Mark to
   upload a picture). Turn-based play: awaiting side is the mover until the turn engine. Hidden hands (vbase.hands,
   HisHands in HIS) not yet: with the card play of v0.2+. Original-language option: nothing to translate (English
