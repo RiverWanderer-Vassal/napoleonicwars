@@ -1,3 +1,6 @@
+v0.2.4
+- Tools > Anyone up for a game?: ask on Discord for players, with the scenario filled in and only its sides offered.
+
 v0.2.3
 - About: the 2nd edition box cover with the title and version; the cover and Find a copy open GMT's page.
 - Mac Dock icon: the top of the box cover.

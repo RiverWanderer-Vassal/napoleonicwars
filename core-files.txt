@@ -45,6 +45,7 @@ java/src/vbase/room/Identity.java
 java/src/vbase/room/Frames.java
 java/src/vbase/room/LogTap.java
 java/src/vbase/room/TurnBased.java
+java/src/vbase/room/AskForGame.java
 java/src/vbase/hands/Hands.java
 java/src/vbase/hands/HandService.java
 java/src/vbase/hands/HiddenHands.java
